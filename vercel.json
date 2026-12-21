@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p dist && cp hosted.html dist/index.html",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/hosted.html", "destination": "/index.html" }
+  ]
+}

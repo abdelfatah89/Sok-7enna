@@ -33,6 +33,10 @@ Run `npm run build:hosted` to generate `hosted.html`. Set `SUPABASE_URL` and `SU
 
 Apply the migrations in order to a Supabase development or staging database. Create Auth users and assign them to shops through `shop_members`. The hosted app opens at sign-in and reads and posts records for the selected shop. The offline and hosted builds have separate ledgers. See the [database guide](supabase/README.md) for V12 import and database checks.
 
+## Vercel
+
+Vercel serves the committed hosted build at `/`. The `/hosted.html` route also opens the hosted app, including existing invitation URLs on this domain. Run `npm run build:hosted` and commit the updated `hosted.html` when changing the hosted app. For new invitations, allow the production HTTPS URL with `?setup=invite` in Supabase Auth URL Configuration.
+
 ## Browser checks
 
 Use a Python environment with Playwright installed. The default suite uses isolated, offline Chromium profiles.
