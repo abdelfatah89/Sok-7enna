@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172C51">
+<title>سوق V12 — إدارة أوراق الحناء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FB;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFC;
+  --surface-3:#F1F5F9;
+  --line:#E2E8F0;
+  --line-soft:#EDF2F7;
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#64748B;
+  --brand:#172C51;
+  --brand-deep:#0E1D38;
+  --brand-2:#1E4E8C;
+  --brand-soft:#EBF2FB;
+  --accent:#2563EB;
+  --accent-soft:#EFF6FF;
+  --pos:#0D9468;
+  --pos-ink:#047857;
+  --pos-soft:#ECFDF5;
+  --pos-line:#A7F3D0;
+  --warn:#B45309;
+  --warn-soft:#FFFBEB;
+  --warn-line:#FDE68A;
+  --neg:#BE123C;
+  --neg-soft:#FFF1F2;
+  --neg-line:#FECDD3;
+  --jute:#8D5B32;
+  --jute-soft:#FAF3EC;
+  --jute-line:#EAD6C2;
+  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05),0 6px 18px -6px rgba(15,23,42,.07);
+  --shadow-lg:0 24px 64px -16px rgba(15,23,42,.28);
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:18px;
+  --font:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#09101D;
+  --surface:#0F1829;
+  --surface-2:#131E33;
+  --surface-3:#192640;
+  --line:#20304F;
+  --line-soft:#18253E;
+  --ink:#F1F5F9;
+  --ink-2:#A6B5CD;
+  --ink-3:#7A8CA8;
+  --brand:#0D1A33;
+  --brand-deep:#070E1B;
+  --brand-2:#60A5FA;
+  --brand-soft:#162947;
+  --accent:#60A5FA;
+  --accent-soft:#152544;
+  --pos:#10B981;
+  --pos-ink:#34D399;
+  --pos-soft:#0C2920;
+  --pos-line:#154C3B;
+  --warn:#F59E0B;
+  --warn-soft:#2E210A;
+  --warn-line:#5A3E10;
+  --neg:#FB7185;
+  --neg-soft:#35131B;
+  --neg-line:#5B202E;
+  --jute:#D9A173;
+  --jute-soft:#291D13;
+  --jute-line:#463120;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.35);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4),0 8px 24px -8px rgba(0,0,0,.45);
+  --shadow-lg:0 28px 80px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#09101D;--surface:#0F1829;--surface-2:#131E33;--surface-3:#192640;
+    --line:#20304F;--line-soft:#18253E;--ink:#F1F5F9;--ink-2:#A6B5CD;--ink-3:#7A8CA8;
+    --brand:#0D1A33;--brand-deep:#070E1B;--brand-2:#60A5FA;--brand-soft:#162947;
+    --accent:#60A5FA;--accent-soft:#152544;--pos:#10B981;--pos-ink:#34D399;--pos-soft:#0C2920;--pos-line:#154C3B;
+    --warn:#F59E0B;--warn-soft:#2E210A;--warn-line:#5A3E10;--neg:#FB7185;--neg-soft:#35131B;--neg-line:#5B202E;
+    --jute:#D9A173;--jute-soft:#291D13;--jute-line:#463120;
+    --shadow-xs:0 1px 2px rgba(0,0,0,.35);--shadow-sm:0 1px 3px rgba(0,0,0,.4),0 8px 24px -8px rgba(0,0,0,.45);
+    --shadow-lg:0 28px 80px -16px rgba(0,0,0,.7);color-scheme:dark;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:400 14.5px/1.6 var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.code{
+  font:500 11.5px/1.3 var(--mono);
+  direction:ltr;unicode-bidi:isolate;display:inline-block;
+  color:var(--ink-3);letter-spacing:-.01em;
+}
+.cur{font-size:.62em;font-weight:600;opacity:.7;margin-inline-start:3px}
+.mi{width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mi svg{width:100%;height:100%;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== APP SHELL ===== */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.rail{
+  position:sticky;top:0;height:100vh;
+  background:linear-gradient(180deg,var(--brand) 0%,var(--brand-deep) 100%);
+  color:#E2ECFF;padding:18px 14px;
+  display:flex;flex-direction:column;gap:18px;
+  border-inline-end:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px}
+.logo{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.96);
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.brand b{font:700 17px/1.2 var(--font);color:#fff;display:block;letter-spacing:-.01em}
+.brand span{font-size:12px;color:#9EB4DA;display:block}
+.rail-cta{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;border-radius:12px;border:0;
+  background:var(--pos);color:#fff;font:600 14px var(--font);
+  box-shadow:0 6px 18px -6px rgba(13,148,104,.55);
+  transition:transform .12s,filter .12s;
+}
+.rail-cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav-sec{font-size:11px;font-weight:600;color:#7F97C2;padding:8px 12px 4px}
+.nav a{
+  display:flex;align-items:center;gap:11px;
+  min-height:44px;padding:0 12px;border-radius:11px;
+  color:#C4D4EE;text-decoration:none;font:500 14px var(--font);
+  transition:background .12s,color .12s;position:relative;
+}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a[aria-current="page"]{
+  background:rgba(255,255,255,.13);color:#fff;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.nav a[aria-current="page"]::before{
+  content:"";position:absolute;inset-inline-start:-14px;top:10px;bottom:10px;
+  width:3px;border-radius:4px;background:#34D399;
+}
+.nav .badge{
+  margin-inline-start:auto;min-width:20px;height:20px;padding:0 6px;
+  border-radius:99px;background:#E11D48;color:#fff;
+  font:600 11px/20px var(--mono);text-align:center;
+}
+.rail-foot{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.07);
+}
+.av{
+  width:36px;height:36px;border-radius:50%;
+  background:#E2ECFF;color:#172C51;display:grid;place-items:center;
+  font:700 14px var(--font);flex:none;
+}
+.rail-foot b{display:block;font-size:13px;color:#fff;line-height:1.3}
+.rail-foot span{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9EB4DA}
+.dot-live{width:6px;height:6px;border-radius:50%;background:#34D399;display:inline-block}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:14px;
+  padding:12px 28px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.mlogo{
+  display:none;width:38px;height:38px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);
+  place-items:center;flex:none;
+}
+.topbar-title{min-width:0}
+.topbar-title h1{font:700 20px/1.25 var(--font);letter-spacing:-.015em}
+.topbar-title p{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-wrap{margin-inline-start:auto;position:relative;width:min(360px,34vw)}
+.search-wrap .mi{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;width:17px;height:17px}
+.search-wrap input{
+  width:100%;height:40px;padding:0 38px 0 42px;
+  border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);
+  font-size:13.5px;transition:border-color .12s,box-shadow .12s;
+}
+.search-wrap input:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.search-wrap input::placeholder{color:var(--ink-3)}
+.kbd{
+  position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);
+  font:500 10.5px/18px var(--mono);color:var(--ink-3);
+  border:1px solid var(--line);border-radius:6px;padding:0 5px;
+  background:var(--surface-2);pointer-events:none;
+}
+.ib{
+  width:40px;height:40px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;position:relative;color:var(--ink-2);
+  transition:background .12s,border-color .12s,color .12s;
+}
+.ib:hover{background:var(--surface-3);color:var(--ink);border-color:var(--line)}
+.ib .cnt{
+  position:absolute;top:-4px;inset-inline-end:-4px;
+  min-width:18px;height:18px;padding:0 4px;border-radius:99px;
+  background:#E11D48;color:#fff;font:600 10.5px/18px var(--mono);
+  text-align:center;box-shadow:0 0 0 2px var(--bg);
+}
+
+.page{
+  padding:24px 28px 56px;max-width:1280px;width:100%;margin:0 auto;
+  display:flex;flex-direction:column;gap:20px;
+}
+.view{display:flex;flex-direction:column;gap:20px;animation:fadeUp .18s ease-out}
+@keyframes fadeUp{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Mobile tabbar */
+.tabbar{display:none}
+
+/* ===== COMPONENTS ===== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  padding:20px;
+  min-width:0;
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card-h h2{font:700 16px/1.3 var(--font);letter-spacing:-.01em}
+.card-h .sub{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.link-btn{
+  background:none;border:0;padding:4px 6px;border-radius:8px;
+  color:var(--brand-2);font:600 13px var(--font);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.link-btn:hover{background:var(--brand-soft)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:0 16px;border-radius:11px;
+  border:1px solid transparent;font:600 13.5px var(--font);
+  white-space:nowrap;transition:background .12s,border-color .12s,transform .1s,filter .12s;
+}
+.btn .mi{width:17px;height:17px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.pri{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .btn.pri{background:#2563EB}
+.btn.pri:hover:not(:disabled){filter:brightness(1.08)}
+.btn.pos{background:var(--pos);color:#fff}
+.btn.pos:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--surface-3)}
+.btn.soft{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.btn.soft:hover:not(:disabled){filter:brightness(.97)}
+.btn.danger{background:var(--neg-soft);color:var(--neg);border-color:var(--neg-line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:9px}
+.btn.lg{min-height:48px;padding:0 20px;font-size:14.5px;border-radius:12px}
+
+/* Pills / Status */
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  height:24px;padding:0 9px;border-radius:99px;
+  font:600 11.5px var(--font);white-space:nowrap;
+  border:1px solid transparent;
+}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.pill.pos{background:var(--pos-soft);color:var(--pos-ink);border-color:var(--pos-line)}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.neg{background:var(--neg-soft);color:var(--neg);border-color:var(--neg-line)}
+.pill.info{background:var(--brand-soft);color:var(--brand-2);border-color:color-mix(in srgb,var(--brand-2) 22%,transparent)}
+.pill.jute{background:var(--jute-soft);color:var(--jute);border-color:var(--jute-line)}
+.pill.neutral{background:var(--surface-3);color:var(--ink-2);border-color:var(--line)}
+
+/* Icon tile */
+.ico{
+  width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;flex:none;
+  border:1px solid transparent;
+}
+.ico.jute{background:var(--jute-soft);color:var(--jute);border-color:var(--jute-line)}
+.ico.pos{background:var(--pos-soft);color:var(--pos-ink);border-color:var(--pos-line)}
+.ico.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.ico.info{background:var(--brand-soft);color:var(--brand-2);border-color:color-mix(in srgb,var(--brand-2) 20%,transparent)}
+.ico.neg{background:var(--neg-soft);color:var(--neg);border-color:var(--neg-line)}
+
+/* Grid helpers */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+
+/* Sub-tabs (segmented control) */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.seg{
+  display:inline-flex;padding:4px;border-radius:12px;
+  background:var(--surface-3);border:1px solid var(--line);gap:2px;
+}
+.seg button{
+  border:0;background:transparent;min-height:36px;padding:0 14px;
+  border-radius:9px;font:600 13px var(--font);color:var(--ink-2);
+  transition:background .12s,color .12s,box-shadow .12s;
+}
+.seg button[aria-selected="true"]{
+  background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-xs);
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  height:36px;padding:0 14px;border-radius:99px;
+  border:1px solid var(--line);background:var(--surface);
+  font:500 13px var(--font);color:var(--ink-2);
+  transition:background .12s,color .12s,border-color .12s;
+}
+.chip:hover{background:var(--surface-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563EB;border-color:#2563EB}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#0F1E3A 0%,#172C51 55%,#1E3F73 100%);
+  color:#fff;border:1px solid rgba(255,255,255,.08);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;
+  align-items:center;padding:26px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:-80px auto auto -80px;width:280px;height:280px;
+  background:radial-gradient(circle,rgba(52,211,153,.14),transparent 70%);
+  pointer-events:none;
+}
+.hero-label{display:flex;align-items:center;gap:6px;font-size:13px;color:#B8CBE8;font-weight:500}
+.hero-val{font:700 44px/1.15 var(--font);letter-spacing:-.025em;margin:6px 0 10px}
+.hero-val .cur{font-size:.38em;color:#C8D8F0;opacity:.9}
+.hero-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#C1D2EB}
+.delta{
+  display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;
+  border-radius:99px;font:600 12px var(--font);
+}
+.delta.up{background:rgba(52,211,153,.16);color:#6EE7B7}
+.delta.dn{background:rgba(251,113,133,.18);color:#FDA4AF}
+.hero-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.hero .hbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:0 14px;border-radius:11px;font:600 13px var(--font);
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);
+  color:#fff;transition:background .12s,transform .1s;
+}
+.hero .hbtn:hover{background:rgba(255,255,255,.15)}
+.hero .hbtn.primary{background:#10B981;border-color:transparent;color:#032217}
+.hero .hbtn.primary:hover{filter:brightness(1.07)}
+.hero .hbtn.white{background:#fff;border-color:transparent;color:#172C51}
+.hero .hbtn.white:hover{background:#F1F5F9}
+.hero-chart{position:relative;z-index:1}
+.hero-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:#A8C0E2}
+.chart-tip{
+  position:absolute;top:24px;pointer-events:none;
+  background:rgba(9,16,29,.92);color:#fff;border:1px solid rgba(255,255,255,.15);
+  border-radius:9px;padding:6px 10px;font-size:12px;line-height:1.4;
+  transform:translateX(-50%);opacity:0;transition:opacity .12s;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.chart-tip.on{opacity:1}
+
+/* Greeting strip */
+.greet-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.greet-row p{font-size:13.5px;color:var(--ink-2)}
+.greet-row b{color:var(--ink);font-weight:600}
+.greet-tags{display:flex;gap:8px;flex-wrap:wrap}
+
+/* KPI cards */
+.kpi{display:flex;flex-direction:column;gap:10px;padding:18px}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink-2);font:500 13px var(--font)}
+.kpi-v{font:700 28px/1.15 var(--font);letter-spacing:-.02em}
+.kpi-s{font-size:12.5px;color:var(--ink-3)}
+.kpi.click{cursor:pointer;transition:border-color .12s,transform .12s}
+.kpi.click:hover{border-color:var(--brand-2);transform:translateY(-1px)}
+
+/* Table */
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{
+  font:600 11.5px var(--font);color:var(--ink-3);
+  text-align:right;padding:0 12px 10px;border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+.tbl td{padding:13px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr.clickable{cursor:pointer;transition:background .1s}
+.tbl tbody tr.clickable:hover{background:var(--surface-2)}
+.tbl .amt{font:700 14.5px var(--font);white-space:nowrap}
+.tbl .amt.in{color:var(--pos-ink)}
+.party{display:flex;align-items:center;gap:10px;min-width:0}
+.party b{display:block;font-weight:600;color:var(--ink);line-height:1.35}
+.party span{display:block;font-size:12px;color:var(--ink-3)}
+.empty{padding:36px 20px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.empty .e-ico{
+  width:46px;height:46px;border-radius:14px;background:var(--surface-3);
+  color:var(--ink-3);display:grid;place-items:center;margin:0 auto 10px;
+}
+
+/* Progress bar */
+.prog{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.prog>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand-2),var(--pos));transition:width .25s ease}
+
+/* Shipment Cards */
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+.ship{display:flex;flex-direction:column;gap:14px;padding:18px;transition:border-color .12s,box-shadow .12s}
+.ship:hover{border-color:color-mix(in srgb,var(--brand-2) 40%,var(--line))}
+.ship-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ship-title{display:flex;align-items:center;gap:10px;min-width:0}
+.ship-title h3{font:700 15.5px/1.3 var(--font)}
+.ship-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  border-radius:12px;padding:10px 12px;text-align:center;
+}
+.ship-stats span{display:block;font-size:11.5px;color:var(--ink-3)}
+.ship-stats b{font:700 18px/1.3 var(--font)}
+.ship-stats .rem{color:var(--pos-ink)}
+.ship-fin{
+  display:flex;justify-content:space-between;gap:8px;font-size:12.5px;
+  color:var(--ink-2);padding-top:2px;
+}
+.ship-fin b{color:var(--ink);font-weight:600}
+.ship-ft{display:flex;gap:8px;margin-top:auto}
+.ship-ft .btn{flex:1}
+
+/* Alerts & Lists */
+.alert-item{
+  display:flex;gap:12px;align-items:flex-start;padding:13px;
+  border-radius:13px;background:var(--surface-2);border:1px solid var(--line);
+}
+.alert-item+.alert-item{margin-top:10px}
+.alert-item p{font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.5}
+.list-row{
+  display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.list-row:last-child{border-bottom:0}
+.list-row .grow{flex:1;min-width:0}
+.list-row b{display:block;font-weight:600;line-height:1.35}
+.list-row span.s{font-size:12px;color:var(--ink-3);display:block}
+.av-soft{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font:700 14px var(--font);flex:none;
+  background:var(--surface-3);color:var(--ink-2);border:1px solid var(--line);
+}
+.av-soft.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.av-soft.pos{background:var(--pos-soft);color:var(--pos-ink);border-color:var(--pos-line)}
+.av-soft.info{background:var(--brand-soft);color:var(--brand-2);border-color:color-mix(in srgb,var(--brand-2) 20%,transparent)}
+
+/* Debt stacked bar */
+.age{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:var(--surface-3)}
+.age i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:10px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+
+/* Finance notice */
+.notice{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+  border-radius:12px;font-size:13px;line-height:1.55;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);
+}
+.notice.warn{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.notice.info{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand-2) 22%,transparent);color:var(--brand-2)}
+.notice .mi{margin-top:2px;width:17px;height:17px}
+
+/* More Grid */
+.more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}
+.more-card{
+  display:flex;align-items:center;gap:14px;padding:18px;
+  border-radius:var(--radius-lg);border:1px solid var(--line);
+  background:var(--surface);box-shadow:var(--shadow-xs);
+  text-align:right;width:100%;transition:border-color .12s,transform .12s;
+}
+.more-card:hover{border-color:var(--brand-2);transform:translateY(-1px)}
+.more-card b{display:block;font:700 15px var(--font);color:var(--ink)}
+.more-card span.s{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.more-card .chev{margin-inline-start:auto;color:var(--ink-3)}
+
+/* ===== DIALOGS / MODALS ===== */
+dialog{
+  border:1px solid var(--line);border-radius:20px;padding:0;
+  width:min(540px,calc(100vw - 24px));max-height:90dvh;
+  background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-lg);overflow:auto;
+}
+dialog.wide{width:min(680px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(9,16,29,.55);backdrop-filter:blur(4px)}
+.dlg-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 22px;border-bottom:1px solid var(--line-soft);
+  position:sticky;top:0;background:var(--surface);z-index:2;
+}
+.dlg-hd h2{font:700 18px/1.3 var(--font)}
+.dlg-hd p{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.dlg-body{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.dlg-ft{
+  display:flex;justify-content:flex-end;gap:10px;
+  padding:14px 22px;border-top:1px solid var(--line-soft);
+  position:sticky;bottom:0;background:var(--surface);z-index:2;
+}
+.f label{display:block;font:600 12.5px var(--font);color:var(--ink-2);margin-bottom:6px}
+.f input,.f select,.f textarea{
+  width:100%;min-height:44px;padding:0 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  font-size:15px;transition:border-color .12s,box-shadow .12s;
+}
+.f textarea{padding:10px 12px;min-height:76px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{
+  border-color:var(--accent);outline:0;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.f .help{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.line-card{
+  padding:14px;border-radius:13px;background:var(--surface-2);
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;
+}
+.line-card-hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.rm-btn{
+  border:0;background:var(--neg-soft);color:var(--neg);
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+}
+.sum-box{
+  display:flex;flex-direction:column;gap:8px;
+  padding:14px 16px;border-radius:13px;
+  background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand-2) 20%,transparent);
+}
+.sum-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.sum-row.total{
+  font-size:16px;font-weight:700;color:var(--ink);
+  border-top:1px solid color-mix(in srgb,var(--brand-2) 18%,transparent);
+  padding-top:8px;margin-top:2px;
+}
+.err{color:var(--neg);font-size:13px;font-weight:500;min-height:18px}
+.chk{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--pos)}
+
+/* Toast */
+.toast{
+  position:fixed;inset:auto auto 92px 50%;transform:translate(-50%,16px);
+  background:#0F172A;color:#F8FAFC;
+  border:1px solid rgba(255,255,255,.1);
+  padding:11px 16px;border-radius:12px;font:600 13.5px var(--font);
+  display:flex;align-items:center;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  z-index:100;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:calc(100vw - 24px);
+}
+:root[data-theme="dark"] .toast{background:#F8FAFC;color:#0F172A}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:901px){.toast{bottom:28px}}
+
+/* Detail kv grid */
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kv{
+  padding:12px;border-radius:12px;background:var(--surface-2);
+  border:1px solid var(--line-soft);
+}
+.kv span{display:block;font-size:11.5px;color:var(--ink-3)}
+.kv b{display:block;font:700 16px/1.35 var(--font);margin-top:2px}
+.kv b.pos{color:var(--pos-ink)}
+.kv b.warn{color:var(--warn)}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1120px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{display:none}
+  .mlogo{display:grid}
+  .topbar{padding:10px 16px;flex-wrap:wrap;gap:10px}
+  .topbar-title{flex:1}
+  .topbar-title h1{font-size:18px}
+  .search-wrap{order:5;width:100%;flex-basis:100%;margin:0}
+  .search-wrap input{height:44px;font-size:15px}
+  .kbd{display:none}
+  .page{padding:16px 16px 104px;gap:16px}
+  .hero{grid-template-columns:1fr;padding:20px;gap:20px}
+  .hero-val{font-size:36px}
+  .tabbar{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    position:fixed;inset:auto 0 0 0;z-index:40;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:52px;border-radius:11px;color:var(--ink-3);
+    text-decoration:none;font:600 11px var(--font);position:relative;
+  }
+  .tabbar a[aria-current="page"]{color:var(--brand-2);background:var(--brand-soft)}
+  .tabbar a .t-dot{
+    position:absolute;top:6px;inset-inline-end:calc(50% - 16px);
+    width:7px;height:7px;border-radius:50%;background:#E11D48;
+  }
+}
+@media (max-width:700px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody{display:block}
+  .tbl tbody tr{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"p a" "q s" "r r";gap:6px 12px;
+    padding:13px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .tbl tbody tr:last-child{border-bottom:0}
+  .tbl tbody td{padding:0;border:0}
+  .tbl tbody td:nth-child(1){grid-area:r}
+  .tbl tbody td:nth-child(2){grid-area:p}
+  .tbl tbody td:nth-child(3){grid-area:q;font-size:12.5px;color:var(--ink-3);align-self:center}
+  .tbl tbody td:nth-child(4){grid-area:a;text-align:left}
+  .tbl tbody td:nth-child(5){grid-area:s;justify-self:end}
+  .tbl tbody td.empty{grid-column:1/-1;grid-area:auto;padding:24px 0}
+}
+@media (max-width:560px){
+  .card{padding:16px}
+  .g4,.g3,.g2{gap:10px}
+  .g2{grid-template-columns:1fr}
+  .row2,.row3{grid-template-columns:1fr}
+  .kpi{padding:14px;gap:8px}
+  .kpi-v{font-size:22px}
+  .kpi-top{font-size:12px}
+  .ico{width:34px;height:34px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .hero-val{font-size:32px}
+  dialog,dialog.wide{
+    width:100vw;max-width:100vw;margin:auto 0 0 0;
+    border-radius:22px 22px 0 0;max-height:92dvh;
+    border-inline:0;border-bottom:0;
+  }
+  .dlg-ft{flex-direction:column-reverse;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .dlg-ft .btn{width:100%;min-height:46px}
+}
+@media (max-width:360px){
+  .hero-acts{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Desktop Right Rail -->
+  <aside class="rail">
+    <div>
+      <div class="brand">
+        <div class="logo" aria-hidden="true" id="brandLogo"></div>
+        <div><b>سوق V12</b><span>إدارة أكياس الحناء</span></div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="rail-cta" type="button" data-open="sale" style="width:100%">
+          <span class="mi" data-i="plus"></span><span>فاتورة جديدة</span>
+        </button>
+      </div>
+      <nav class="nav" id="railNav" aria-label="التنقل الرئيسي"></nav>
+    </div>
+    <div class="rail-foot">
+      <div class="av">م</div>
+      <div style="min-width:0">
+        <b id="shopNameLabel">محل الحناء الرئيسي</b>
+        <span><i class="dot-live"></i> حفظ محلي بالمتصفح</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main">
+    <header class="topbar">
+      <div class="mlogo" aria-hidden="true" id="mobileLogo"></div>
+      <div class="topbar-title">
+        <h1 id="pageTitle">الرئيسية</h1>
+        <p id="pageSub">السبت 19 دجنبر 2026</p>
+      </div>
+      <label class="search-wrap" aria-label="بحث شامل">
+        <span class="mi" data-i="search"></span>
+        <input id="gsearch" type="search" placeholder="ابحث عن شحنة، رحلة، فاتورة، زبون أو ناقل...">
+        <span class="kbd">/</span>
+      </label>
+      <button class="ib" id="themeBtn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+        <span class="mi" id="themeIcon"></span>
+      </button>
+      <button class="ib" id="alertsBtn" type="button" aria-label="التنبيهات" title="التنبيهات">
+        <span class="mi" data-i="bell"></span>
+        <span class="cnt" id="alertCount" style="display:none">0</span>
+      </button>
+    </header>
+
+    <main class="page" id="page"></main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Tab Bar -->
+<nav class="tabbar" id="tabbar" aria-label="التنقل السفلي"></nav>
+
+<!-- Dialogs -->
+<dialog id="dSale" class="wide"></dialog>
+<dialog id="dTrip" class="wide"></dialog>
+<dialog id="dPay"></dialog>
+<dialog id="dSettle"></dialog>
+<dialog id="dClaim"></dialog>
+<dialog id="dDetail" class="wide"></dialog>
+<dialog id="dAlerts"></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============ ICONS (Crisp stroke SVGs + 3 tied brown jute sacks) ============ */
+const SACKS_SVG = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M9 11C6.5 12.5 5 16.5 5.5 22C5.8 25 8 27 11.5 27H14.5C17 27 18.5 25.5 18.5 23C18.5 17 17 12.5 14.5 11H9Z" fill="#8D5B32" stroke="#4D2602" stroke-width="1.35"/>
+  <path d="M17.5 12C15.5 13.5 14.5 17 15 22C15.3 25 17.5 27 20.5 27H23.5C26 27 27.5 25.2 27.5 22.5C27.5 17 26 13.5 23.5 12H17.5Z" fill="#A46E42" stroke="#4D2602" stroke-width="1.35"/>
+  <path d="M13 15C11 16.5 10 20 10.5 24.5C10.8 27 12.8 28.5 15.8 28.5H18.5C21 28.5 22.5 27 22.5 24.5C22.5 20 21 16.5 18.8 15H13Z" fill="#BF8558" stroke="#4D2602" stroke-width="1.35"/>
+  <path d="M9.6 10.8H14M18 11.8H23M13.6 14.8H18.2" stroke="#4D2602" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10.2 10.8L8.8 7.6M13.2 10.8L14.5 7.6M19 11.8L18 8.8M22 11.8L23 8.8M14.5 14.8L13.6 12M17.3 14.8L18.2 12" stroke="#6B3D16" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`;
+
+const ICONS = {
+  home:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6.5h5V21"/>',
+  sacks:null,
+  receipt:'<path d="M5 3h14v18l-2.5-1.8L14 21l-2-1.8L10 21l-2.5-1.8L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h3.5"/>',
+  wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="16.5" cy="13" r="1.2"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  bell:'<path d="M6 16v-4.5a6 6 0 1 1 12 0V16l1.8 2H4.2L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  moon:'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  checkCircle:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.5 4.8-5.2"/>',
+  alert:'<path d="M12 9v4M12 16.5h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  trendUp:'<path d="M3 16.5l5.5-5.5 4 4L20.5 7"/><path d="M15 7h5.5v5.5"/>',
+  arrowUp:'<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>',
+  arrowDown:'<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>',
+  arrowIn:'<path d="M17 7L7 17M7 8v9h9"/>',
+  arrowOut:'<path d="M7 17L17 7M8 7h9v9"/>',
+  truck:'<path d="M2 6h11.5v10H2zM13.5 9.5H18l3.5 3.5V16h-8z"/><circle cx="7" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5H5l2.3 11.5h10.5l2-7.5H6.2"/>',
+  cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/>',
+  handshake:'<path d="M11 16.5l2.5 2.5a1.2 1.2 0 0 0 1.7-1.7M14.5 14l2.2 2.2a1.2 1.2 0 0 0 1.7-1.7L15 11.1a2.6 2.6 0 0 0-3.7 0l-1 1a1.1 1.1 0 1 1-1.6-1.6l2.5-2.5a4.5 4.5 0 0 1 5.5-.7L21 4.5"/><path d="M21 4.5L21.5 13h-2M3 4.5L2.5 13l6.5 6.5a1.2 1.2 0 0 0 1.7-1.7"/><path d="M3 4.5h6.5"/>',
+  users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14a4.5 4.5 0 0 1 4.7 4.5"/>',
+  sprout:'<path d="M12 20V11"/><path d="M12 13c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5z"/><path d="M12 11c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5z"/>',
+  scale:'<path d="M12 3.5v17M5.5 20.5h13M4.5 7.5h15"/><path d="M5.5 7.5L3 13.5a2.8 2.8 0 0 0 5 0zM18.5 7.5L16 13.5a2.8 2.8 0 0 0 5 0z"/>',
+  report:'<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9.5 17v-3M12.5 17v-5M15.5 17v-2.2"/>',
+  history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/>',
+  download:'<path d="M12 4v11M8 11l4 4 4-4"/><path d="M4.5 16.5v2a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2"/>',
+  upload:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M4.5 16.5v2a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2"/>',
+  settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  chevLeft:'<path d="M15 6l-6 6 6 6"/>',
+  trash:'<path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l1 12.5a1 1 0 0 0 1 .9h7a1 1 0 0 0 1-.9L17.5 7"/>',
+  eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/>',
+  bank:'<path d="M3 10l9-6 9 6"/><path d="M5.5 10v8M9.8 10v8M14.2 10v8M18.5 10v8M3 20.5h18"/>'
+};
+
+function ico(name, size) {
+  const style = size ? ` style="width:${size}px;height:${size}px"` : '';
+  if (name === 'sacks') return `<span class="mi"${style}>${SACKS_SVG}</span>`;
+  const p = ICONS[name] || ICONS.info;
+  return `<span class="mi"${style}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span>`;
+}
+function hydrateStaticIcons() {
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const n = el.dataset.i;
+    el.innerHTML = n === 'sacks' ? SACKS_SVG : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+  });
+  document.getElementById('brandLogo').innerHTML = SACKS_SVG.replace('viewBox="0 0 32 32"', 'viewBox="0 0 32 32" width="28" height="28"');
+  document.getElementById('mobileLogo').innerHTML = SACKS_SVG.replace('viewBox="0 0 32 32"', 'viewBox="0 0 32 32" width="24" height="24"');
+}
+
+/* ============ INITIAL SEED DATA & PERSISTENCE ============ */
+const STORE_KEY = 'sok_v12_modern_state_v1';
+const TODAY_LABEL = 'السبت 19 دجنبر 2026';
+const TODAY_ISO = '2026-12-19';
+
+function createSeed() {
+  return {
+    settings: {
+      shopName: 'محل الحناء الرئيسي',
+      defaultPrice: 72,
+      theme: 'light'
+    },
+    carriers: [
+      { id: 'C01', name: 'محمد السوسي', phone: '06 61 24 88 10' },
+      { id: 'C02', name: 'يوسف الحمزاوي', phone: '06 63 11 45 92' },
+      { id: 'C03', name: 'كريم العمراني', phone: '06 70 55 31 04' }
+    ],
+    farmers: [
+      { id: 'F02', name: 'عمر الغازي', origin: 'تازارين' },
+      { id: 'F04', name: 'إدريس العلوي', origin: 'تازارين' },
+      { id: 'F05', name: 'الحسين أوبلا', origin: 'زاكورة' },
+      { id: 'F07', name: 'فاطمة الزهراء', origin: 'أرفود' },
+      { id: 'F09', name: 'لحسن أيت علي', origin: 'أرفود' },
+      { id: 'F12', name: 'مبارك بنعلي', origin: 'ورزازات' },
+      { id: 'F15', name: 'عائشة بن موسى', origin: 'زاكورة' }
+    ],
+    customers: [
+      { id: 'CU-08', name: 'عبد الله التازي', phone: '06 62 10 90 11', credit: 0 },
+      { id: 'CU-09', name: 'سعيد المراكشي', phone: '06 65 42 18 70', credit: 0 },
+      { id: 'CU-10', name: 'ياسين الفاسي', phone: '06 68 33 05 44', credit: 0 },
+      { id: 'CU-11', name: 'نادية البكاري', phone: '06 61 77 20 15', credit: 0 },
+      { id: 'CU-12', name: 'رشيد الحداد', phone: '06 71 08 62 39', credit: 0 },
+      { id: 'CU-13', name: 'حسن الإدريسي', phone: '06 66 51 94 28', credit: 0 },
+      { id: 'CU-14', name: 'هند الكتاني', phone: '06 64 12 87 53', credit: 850 }
+    ],
+    trips: [
+      { id: 'TR-14', date: '2026-12-19', carrierId: 'C01', shipIds: ['SH-261219-C01-F04'] },
+      { id: 'TR-13', date: '2026-12-18', carrierId: 'C02', shipIds: ['SH-261218-C02-F09'] },
+      { id: 'TR-12', date: '2026-12-18', carrierId: 'C01', shipIds: ['SH-261218-C01-F15'] },
+      { id: 'TR-11', date: '2026-12-17', carrierId: 'C02', shipIds: ['SH-261217-C02-F02'] },
+      { id: 'TR-10', date: '2026-12-17', carrierId: 'C03', shipIds: ['SH-261217-C03-F12'] },
+      { id: 'TR-09', date: '2026-12-16', carrierId: 'C01', shipIds: ['SH-261216-C01-F07'] },
+      { id: 'TR-08', date: '2026-12-12', carrierId: 'C03', shipIds: ['SH-261212-C03-F05'] }
+    ],
+    ships: [
+      { id: 'SH-261219-C01-F04', tripId: 'TR-14', date: '2026-12-19', farmerId: 'F04', carrierId: 'C01', recv: 80, sold: 28 },
+      { id: 'SH-261218-C02-F09', tripId: 'TR-13', date: '2026-12-18', farmerId: 'F09', carrierId: 'C02', recv: 60, sold: 20 },
+      { id: 'SH-261218-C01-F15', tripId: 'TR-12', date: '2026-12-18', farmerId: 'F15', carrierId: 'C01', recv: 50, sold: 16 },
+      { id: 'SH-261217-C02-F02', tripId: 'TR-11', date: '2026-12-17', farmerId: 'F02', carrierId: 'C02', recv: 40, sold: 18 },
+      { id: 'SH-261217-C03-F12', tripId: 'TR-10', date: '2026-12-17', farmerId: 'F12', carrierId: 'C03', recv: 70, sold: 70 },
+      { id: 'SH-261216-C01-F07', tripId: 'TR-09', date: '2026-12-16', farmerId: 'F07', carrierId: 'C01', recv: 45, sold: 45 },
+      { id: 'SH-261212-C03-F05', tripId: 'TR-08', date: '2026-12-12', farmerId: 'F05', carrierId: 'C03', recv: 55, sold: 55 }
+    ],
+    invoices: [
+      {
+        id: 'IV-40', date: '2026-12-19', time: '16:20', customerId: 'CU-10', paid: 0,
+        lines: [{ shipId: 'SH-261217-C02-F02', bags: 4, kg: 44, price: 75 }]
+      },
+      {
+        id: 'IV-39', date: '2026-12-19', time: '12:45', customerId: 'CU-14', paid: 6150,
+        lines: [{ shipId: 'SH-261218-C02-F09', bags: 8, kg: 82, price: 75 }]
+      },
+      {
+        id: 'IV-38', date: '2026-12-19', time: '09:30', customerId: 'CU-08', paid: 8640,
+        lines: [{ shipId: 'SH-261219-C01-F04', bags: 12, kg: 120, price: 72 }]
+      },
+      {
+        id: 'IV-37', date: '2026-12-18', time: '17:10', customerId: 'CU-09', paid: 2500,
+        lines: [{ shipId: 'SH-261218-C01-F15', bags: 10, kg: 95, price: 70 }]
+      },
+      {
+        id: 'IV-36', date: '2026-12-17', time: '15:00', customerId: 'CU-11', paid: 1900,
+        lines: [{ shipId: 'SH-261217-C03-F12', bags: 6, kg: 58, price: 72 }]
+      },
+      {
+        id: 'IV-35', date: '2026-12-17', time: '11:30', customerId: 'CU-12', paid: 0,
+        lines: [{ shipId: 'SH-261217-C03-F12', bags: 18, kg: 180, price: 70 }]
+      },
+      {
+        id: 'IV-34', date: '2026-12-16', time: '14:15', customerId: 'CU-13', paid: 1500,
+        lines: [{ shipId: 'SH-261216-C01-F07', bags: 15, kg: 145, price: 68 }]
+      },
+      {
+        id: 'IV-33', date: '2026-12-16', time: '10:00', customerId: 'CU-08', paid: 9200,
+        lines: [
+          { shipId: 'SH-261216-C01-F07', bags: 30, kg: 295, price: 68 },
+          { shipId: 'SH-261212-C03-F05', bags: 55, kg: 540, price: 66 }
+        ]
+      },
+      {
+        id: 'IV-32', date: '2026-12-17', time: '09:15', customerId: 'CU-09', paid: 32000,
+        lines: [{ shipId: 'SH-261217-C03-F12', bags: 46, kg: 460, price: 70 }]
+      }
+    ],
+    receipts: [
+      { id: 'RC-56', date: '2026-12-19', time: '11:05', customerId: 'CU-09', amount: 2500, method: 'نقدي', note: 'دفعة على الحساب' },
+      { id: 'RC-55', date: '2026-12-18', time: '16:40', customerId: 'CU-14', amount: 850, method: 'نقدي', note: 'دفعة مسبقة (رصيد دائن)' }
+    ],
+    settlements: [
+      { id: 'ST-9', date: '2026-12-15', time: '18:00', shipId: 'SH-261212-C03-F05', carrierId: 'C03', amount: 35640, type: 'handoff', note: 'تسليم كامل مستحقات الشحنة' },
+      { id: 'ST-8', date: '2026-12-18', time: '13:20', shipId: 'SH-261217-C03-F12', carrierId: 'C03', amount: 18000, type: 'handoff', note: 'تسليم جزئي أول' },
+      { id: 'ST-7', date: '2026-12-18', time: '10:15', shipId: 'SH-261216-C01-F07', carrierId: 'C01', amount: 620, type: 'claim', note: 'مطالبة غير نقدية — فرق وزن أكياس رطبة' }
+    ],
+    audit: [
+      { id: 'AU-104', date: '2026-12-19', time: '16:20', action: 'فاتورة بيع', ref: 'IV-40', detail: 'إنشاء فاتورة للزبون ياسين الفاسي (4 أكياس · 44 كغ · غير مدفوعة)' },
+      { id: 'AU-103', date: '2026-12-19', time: '11:05', action: 'تحصيل', ref: 'RC-56', detail: 'تحصيل نقدي 2,500 د.م من سعيد المراكشي' },
+      { id: 'AU-102', date: '2026-12-19', time: '08:15', action: 'وصول رحلة', ref: 'TR-14', detail: 'وصول 80 كيس مع الناقل محمد السوسي (SH-261219-C01-F04)' },
+      { id: 'AU-101', date: '2026-12-18', time: '13:20', action: 'تسليم لناقل', ref: 'ST-8', detail: 'تسليم جزئي 18,000 د.م للناقل كريم العمراني عن شحنة SH-261217-C03-F12' },
+      { id: 'AU-100', date: '2026-12-18', time: '10:15', action: 'مطالبة غير نقدية', ref: 'ST-7', detail: 'تسجيل مطالبة غير نقدية 620 د.م على الناقل محمد السوسي (لا تعتبر نقداً مقبوضاً)' }
+    ],
+    weekBase: [9200, 12400, 10800, 15100, 13600, 16900],
+    weekLabels: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    counters: { tr: 15, iv: 41, rc: 57, st: 10, au: 105 }
+  };
+}
+
+let S = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.ships && parsed.invoices && parsed.customers) return parsed;
+    }
+  } catch (_) {}
+  return createSeed();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {}
+}
+function nowTime() {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function addAudit(action, ref, detail) {
+  S.audit.unshift({ id: 'AU-' + (S.counters.au++), date: TODAY_ISO, time: nowTime(), action, ref, detail });
+}
+
+/* ============ HELPERS & BUSINESS CALCULATIONS ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = n => Math.round(Number(n) || 0).toLocaleString('en-US');
+
+const carrierById = id => S.carriers.find(c => c.id === id) || { id, name: id };
+const farmerById = id => S.farmers.find(f => f.id === id) || { id, name: id, origin: '' };
+const customerById = id => S.customers.find(c => c.id === id) || { id, name: id, credit: 0 };
+const shipById = id => S.ships.find(s => s.id === id);
+
+const invTotal = inv => inv.lines.reduce((a, l) => a + (Number(l.kg) * Number(l.price)), 0);
+const invKg = inv => inv.lines.reduce((a, l) => a + Number(l.kg), 0);
+const invBags = inv => inv.lines.reduce((a, l) => a + Number(l.bags), 0);
+const invRem = inv => Math.max(0, invTotal(inv) - (Number(inv.paid) || 0));
+const invStatus = inv => {
+  const rem = invRem(inv);
+  if (rem <= 0) return 'paid';
+  if ((Number(inv.paid) || 0) > 0) return 'partial';
+  return 'unpaid';
+};
+
+const shipRemBags = s => Math.max(0, s.recv - s.sold);
+const shipGrossSales = sid => S.invoices.reduce((sum, inv) =>
+  sum + inv.lines.filter(l => l.shipId === sid).reduce((a, l) => a + l.kg * l.price, 0), 0);
+const shipHandoffs = sid => S.settlements
+  .filter(x => x.shipId === sid && x.type === 'handoff')
+  .reduce((a, x) => a + x.amount, 0);
+const shipClaims = sid => S.settlements
+  .filter(x => x.shipId === sid && x.type === 'claim')
+  .reduce((a, x) => a + x.amount, 0);
+const shipDueRemaining = sid => Math.max(0, shipGrossSales(sid) - shipHandoffs(sid) - shipClaims(sid));
+const shipStatus = s => {
+  if (shipRemBags(s) > 0) return 'active';
+  if (shipDueRemaining(s.id) <= 0) return 'settled';
+  return 'ready';
+};
+const shipLinesLedger = sid => {
+  const out = [];
+  S.invoices.forEach(inv => {
+    inv.lines.forEach(l => {
+      if (l.shipId === sid) {
+        out.push({
+          invId: inv.id, date: inv.date, time: inv.time,
+          customer: customerById(inv.customerId).name,
+          bags: l.bags, kg: l.kg, price: l.price,
+          total: l.kg * l.price, status: invStatus(inv)
+        });
+      }
+    });
+  });
+  return out;
+};
+
+const customerDebt = cid => S.invoices
+  .filter(inv => inv.customerId === cid)
+  .reduce((a, inv) => a + invRem(inv), 0);
+const customerGross = cid => S.invoices
+  .filter(inv => inv.customerId === cid)
+  .reduce((a, inv) => a + invTotal(inv), 0);
+const customerPaid = cid => S.invoices
+  .filter(inv => inv.customerId === cid)
+  .reduce((a, inv) => a + (Number(inv.paid) || 0), 0);
+
+const totalBagsLeft = () => S.ships.reduce((a, s) => a + shipRemBags(s), 0);
+const activeShips = () => S.ships.filter(s => shipStatus(s) === 'active');
+const readyShips = () => S.ships.filter(s => shipStatus(s) === 'ready');
+const totalPendingSettle = () => readyShips().reduce((a, s) => a + shipDueRemaining(s.id), 0);
+const totalCustomerDebt = () => S.customers.reduce((a, c) => a + customerDebt(c.id), 0);
+const totalCustomerCredit = () => S.customers.reduce((a, c) => a + (c.credit || 0), 0);
+const totalGrossSales = () => S.invoices.reduce((a, inv) => a + invTotal(inv), 0);
+const totalActualCollections = () => S.invoices.reduce((a, inv) => a + (inv.paid || 0), 0) + totalCustomerCredit();
+const totalCarrierHandoffs = () => S.settlements.filter(x => x.type === 'handoff').reduce((a, x) => a + x.amount, 0);
+const totalCarrierClaims = () => S.settlements.filter(x => x.type === 'claim').reduce((a, x) => a + x.amount, 0);
+const totalAdvancedBeforeCollection = () => {
+  // For each shipment, if handoffs exceed collected portion of its invoices, report advance
+  let adv = 0;
+  S.ships.forEach(s => {
+    const gross = shipGrossSales(s.id);
+    if (!gross) return;
+    let collectedForShip = 0;
+    S.invoices.forEach(inv => {
+      const itot = invTotal(inv);
+      if (!itot) return;
+      const ratio = Math.min(1, (inv.paid || 0) / itot);
+      inv.lines.filter(l => l.shipId === s.id).forEach(l => {
+        collectedForShip += (l.kg * l.price) * ratio;
+      });
+    });
+    const handoff = shipHandoffs(s.id);
+    if (handoff > collectedForShip) adv += (handoff - collectedForShip);
+  });
+  return Math.round(adv);
+};
+
+const todayInvoices = () => S.invoices.filter(inv => inv.date === TODAY_ISO);
+const todaySalesTotal = () => todayInvoices().reduce((a, inv) => a + invTotal(inv), 0);
+const todayKgTotal = () => todayInvoices().reduce((a, inv) => a + invKg(inv), 0);
+const todayReceiptsTotal = () => S.receipts.filter(r => r.date === TODAY_ISO).reduce((a, r) => a + r.amount, 0);
+const todayCashIn = () => todayInvoices().reduce((a, i) => a + (i.paid || 0), 0);
+
+const debtors = () => S.customers
+  .map(c => ({ ...c, debt: customerDebt(c.id) }))
+  .filter(c => c.debt > 0)
+  .sort((a, b) => b.debt - a.debt);
+
+/* ============ UI STATE ============ */
+const VIEWS = [
+  ['home', 'الرئيسية', 'home'],
+  ['shipments', 'الشحنات', 'sacks'],
+  ['sales', 'المبيعات', 'receipt'],
+  ['finance', 'المالية', 'wallet'],
+  ['more', 'المزيد', 'grid']
+];
+let state = {
+  view: 'home',
+  shipTab: 'ships', // 'ships' | 'trips'
+  shipFilter: 'all', // all | active | ready | settled
+  salesTab: 'invoices', // 'invoices' | 'customers'
+  salesFilter: 'all', // all | paid | partial | unpaid
+  finTab: 'overview', // overview | collections | settlements
+  moreSub: null, // null | carriers | farmers | reports | audit | settings | backup
+  query: ''
+};
+
+/* ============ TOAST ============ */
+let toastTimer;
+function toast(msg, kind = 'ok') {
+  const el = $('#toast');
+  const iconName = kind === 'warn' ? 'alert' : kind === 'info' ? 'info' : 'checkCircle';
+  el.innerHTML = `${ico(iconName, 17)}<span>${esc(msg)}</span>`;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2900);
+}
+
+/* ============ CHART (Interactive SVG) ============ */
+function renderHeroChart() {
+  const values = [...S.weekBase, todaySalesTotal()];
+  const labels = S.weekLabels;
+  const w = 540, h = 166, px = 18, py = 14, ih = h - 42, iw = w - px * 2;
+  const max = Math.max(...values, 1000) * 1.15;
+  const pts = values.map((v, i) => [px + (iw * i) / (values.length - 1), py + ih - (v / max) * ih]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = `${line} L${pts.at(-1)[0]} ${py + ih} L${pts[0][0]} ${py + ih} Z`;
+  const grid = [0, 0.5, 1].map(f =>
+    `<line x1="${px}" x2="${w - px}" y1="${(py + ih * f).toFixed(1)}" y2="${(py + ih * f).toFixed(1)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 5"/>`
+  ).join('');
+  const xLabels = pts.map((p, i) =>
+    `<text x="${p[0].toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="${i === pts.length - 1 ? '#FFFFFF' : '#9EB6DA'}" font-weight="${i === pts.length - 1 ? '600' : '400'}" font-family="IBM Plex Sans Arabic">${labels[i]}</text>`
+  ).join('');
+  const dots = pts.map((p, i) =>
+    `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 5 : 3.5}" fill="#34D399" stroke="#172C51" stroke-width="2" opacity="${i === pts.length - 1 ? 1 : 0.7}"/>
+     <circle class="chart-hit" data-i="${i}" data-v="${values[i]}" data-l="${labels[i]}" data-x="${(p[0] / w * 100).toFixed(1)}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="16" fill="transparent" style="cursor:pointer"/>`
+  ).join('');
+  const last = pts.at(-1);
+  return `<div class="hero-chart">
+    <div class="hero-chart-head"><span>مبيعات آخر 7 أيام</span><span class="num">${money(values.reduce((a, b) => a + b, 0))} د.م</span></div>
+    <div class="chart-tip" id="chartTip"></div>
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="منحنى مبيعات الأسبوع" style="width:100%;height:auto;display:block;overflow:visible">
+      <defs>
+        <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <path d="${area}" fill="url(#heroGrad)"/>
+      <path d="${line}" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="10" fill="#34D399" opacity=".2"/>
+      ${dots}${xLabels}
+    </svg>
+  </div>`;
+}
+
+/* ============ SHARED RENDERERS ============ */
+function kpiCard(label, iconName, tone, value, unit, sub, onclickAttr = '') {
+  return `<article class="card kpi${onclickAttr ? ' click' : ''}" ${onclickAttr}>
+    <div class="kpi-top"><span>${label}</span><span class="ico ${tone}">${ico(iconName)}</span></div>
+    <div class="kpi-v"><span class="num">${value}</span>${unit ? `<span class="cur">${unit}</span>` : ''}</div>
+    <div class="kpi-s">${sub}</div>
+  </article>`;
+}
+
+function invStatusPill(st) {
+  if (st === 'paid') return `<span class="pill pos">مدفوعة</span>`;
+  if (st === 'partial') return `<span class="pill warn">جزئية</span>`;
+  return `<span class="pill neg">غير مدفوعة</span>`;
+}
+function shipStatusPill(st) {
+  if (st === 'settled') return `<span class="pill info">مسوّاة</span>`;
+  if (st === 'ready') return `<span class="pill pos">جاهزة للتسوية</span>`;
+  return `<span class="pill warn">قيد البيع</span>`;
+}
+
+function invoiceRow(inv) {
+  const cust = customerById(inv.customerId);
+  const st = invStatus(inv);
+  const total = invTotal(inv);
+  const kg = invKg(inv);
+  const bags = invBags(inv);
+  return `<tr class="clickable" data-inv-detail="${inv.id}">
+    <td><span class="code">${inv.id}</span></td>
+    <td><div class="party">
+      <span class="ico ${st === 'paid' ? 'pos' : st === 'partial' ? 'warn' : 'neg'}">${ico(st === 'paid' ? 'check' : 'clock', 16)}</span>
+      <div><b>${esc(cust.name)}</b><span>${inv.lines.length > 1 ? inv.lines.length + ' شحنات · ' : ''}${inv.date === TODAY_ISO ? 'اليوم ' + inv.time : inv.date}</span></div>
+    </div></td>
+    <td><span class="num">${bags}</span> كيس · <span class="num">${kg}</span> كغ</td>
+    <td class="amt"><span class="num">${money(total)}</span> <span class="cur">د.م</span></td>
+    <td>${invStatusPill(st)}</td>
+  </tr>`;
+}
+
+function shipCard(s) {
+  const farmer = farmerById(s.farmerId);
+  const carrier = carrierById(s.carrierId);
+  const rem = shipRemBags(s);
+  const pct = s.recv ? Math.round(s.sold / s.recv * 100) : 0;
+  const st = shipStatus(s);
+  const gross = shipGrossSales(s.id);
+  const due = shipDueRemaining(s.id);
+  const actionBtn = st === 'active'
+    ? `<button class="btn pos sm" type="button" data-sell-ship="${s.id}">${ico('cart', 15)}بيع من الشحنة</button>`
+    : st === 'ready'
+      ? `<button class="btn pri sm" type="button" data-settle-ship="${s.id}">${ico('handshake', 15)}تسوية (${money(due)})</button>`
+      : `<button class="btn ghost sm" type="button" disabled>تمت التسوية</button>`;
+  return `<article class="card ship">
+    <div class="ship-hd">
+      <div class="ship-title">
+        <span class="ico jute" style="width:42px;height:42px">${ico('sacks', 24)}</span>
+        <div style="min-width:0">
+          <h3>${esc(farmer.name)} · ${esc(farmer.origin)}</h3>
+          <span class="code">${s.id}</span>
+        </div>
+      </div>
+      ${shipStatusPill(st)}
+    </div>
+    <div>
+      <div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:6px">
+        <span>تم بيع <b style="color:var(--ink)">${pct}%</b></span>
+        <span>الناقل: ${esc(carrier.name)}</span>
+      </div>
+    </div>
+    <div class="ship-stats">
+      <div><span>المستلم</span><b class="num">${s.recv}</b></div>
+      <div><span>المباع</span><b class="num">${s.sold}</b></div>
+      <div><span>المتبقي</span><b class="num rem">${rem}</b></div>
+    </div>
+    <div class="ship-fin">
+      <span>المبيعات: <b class="num">${money(gross)}</b> د.م</span>
+      <span>المتبقي للناقل: <b class="num">${money(due)}</b> د.م</span>
+    </div>
+    <div class="ship-ft">
+      <button class="btn ghost sm" type="button" data-ship-detail="${s.id}">${ico('eye', 15)}عرض التفاصيل</button>
+      ${actionBtn}
+    </div>
+  </article>`;
+}
+
+/* ============ VIEWS ============ */
+function vHome() {
+  const act = activeShips();
+  const ready = readyShips();
+  const yest = S.weekBase.at(-1);
+  const tSales = todaySalesTotal();
+  const delta = yest ? Math.round((tSales - yest) / yest * 100) : 0;
+  const recent = [
+    ...S.invoices.map(inv => ({ kind: 'inv', sort: inv.date + ' ' + inv.time, obj: inv })),
+    ...S.receipts.map(r => ({ kind: 'rc', sort: r.date + ' ' + r.time, obj: r })),
+    ...S.settlements.map(st => ({ kind: 'st', sort: st.date + ' ' + st.time, obj: st }))
+  ].sort((a, b) => b.sort.localeCompare(a.sort)).slice(0, 6);
+
+  const rows = recent.map(item => {
+    if (item.kind === 'inv') return invoiceRow(item.obj);
+    if (item.kind === 'rc') {
+      const r = item.obj;
+      const cust = customerById(r.customerId);
+      return `<tr class="clickable" data-cust-detail="${r.customerId}">
+        <td><span class="code">${r.id}</span></td>
+        <td><div class="party"><span class="ico info">${ico('arrowIn', 16)}</span><div><b>${esc(cust.name)}</b><span>تحصيل ${esc(r.method)} · ${r.date === TODAY_ISO ? 'اليوم ' + r.time : r.date}</span></div></div></td>
+        <td>${esc(r.note || 'دفعة نقدية')}</td>
+        <td class="amt in"><span class="num">+${money(r.amount)}</span> <span class="cur">د.م</span></td>
+        <td><span class="pill pos">مقبوض فعلي</span></td>
+      </tr>`;
+    }
+    const st = item.obj;
+    const carrier = carrierById(st.carrierId);
+    const isClaim = st.type === 'claim';
+    return `<tr class="clickable" data-ship-detail="${st.shipId}">
+      <td><span class="code">${st.id}</span></td>
+      <td><div class="party"><span class="ico ${isClaim ? 'warn' : 'info'}">${ico(isClaim ? 'alert' : 'handshake', 16)}</span><div><b>${esc(carrier.name)}</b><span>${isClaim ? 'مطالبة غير نقدية' : 'تسليم لناقل'} · ${st.date}</span></div></div></td>
+      <td><span class="code">${st.shipId}</span></td>
+      <td class="amt"><span class="num">${money(st.amount)}</span> <span class="cur">د.م</span></td>
+      <td><span class="pill ${isClaim ? 'warn' : 'info'}">${isClaim ? 'غير نقدي' : 'تسليم'}</span></td>
+    </tr>`;
+  }).join('');
+
+  return `
+  <div class="greet-row">
+    <p>ملخص اليوم: لديك <b>${ready.length}</b> شحنات جاهزة للتسوية و<b>${debtors().length}</b> زبائن بذمتهم ديون مستحقة.</p>
+    <div class="greet-tags">
+      <span class="pill neutral">السعر الافتراضي: <span class="num">${S.settings.defaultPrice}</span> د.م/كغ</span>
+    </div>
+  </div>
+
+  <section class="card hero" aria-label="مبيعات اليوم">
+    <div>
+      <div class="hero-label">${ico('trendUp', 16)}<span>مبيعات اليوم (حسب الوزن الفعلي)</span></div>
+      <div class="hero-val"><span class="num">${money(tSales)}</span><span class="cur">د.م</span></div>
+      <div class="hero-meta">
+        <span class="delta ${delta >= 0 ? 'up' : 'dn'}">${ico(delta >= 0 ? 'arrowUp' : 'arrowDown', 13)}<span class="num">${Math.abs(delta)}%</span> عن أمس</span>
+        <span>${todayInvoices().length} فواتير · <span class="num">${todayKgTotal()}</span> كغ</span>
+      </div>
+      <div class="hero-acts">
+        <button class="hbtn primary" type="button" data-open="sale">${ico('cart', 16)}بيع جديد</button>
+        <button class="hbtn white" type="button" data-open="trip">${ico('truck', 16)}وصول رحلة</button>
+        <button class="hbtn" type="button" data-open="pay">${ico('cash', 16)}تسجيل تحصيل</button>
+        <button class="hbtn" type="button" data-open="settle">${ico('handshake', 16)}تسوية ناقل</button>
+      </div>
+    </div>
+    ${renderHeroChart()}
+  </section>
+
+  <section class="grid g4" aria-label="المؤشرات الرئيسية">
+    ${kpiCard('الأكياس المتوفرة', 'sacks', 'jute', totalBagsLeft(), 'كيس', `في ${act.length} شحنات نشطة`, 'data-go="shipments"')}
+    ${kpiCard('ديون الزبائن', 'receipt', 'warn', money(totalCustomerDebt()), 'د.م', `مستحقة لدى ${debtors().length} زبائن`, 'data-go="finance"')}
+    ${kpiCard('تسويات معلقة', 'handshake', 'info', money(totalPendingSettle()), 'د.م', `${ready.length} شحنات مباعة بالكامل`, 'data-go="finance"')}
+    ${kpiCard('التحصيل اليوم', 'arrowIn', 'pos', money(todayReceiptsTotal()), 'د.م', `مدفوع بفواتير اليوم: ${money(todayCashIn())} د.م`, 'data-go="finance"')}
+  </section>
+
+  <div class="split">
+    <section class="card">
+      <div class="card-h">
+        <div><h2>آخر العمليات</h2><p class="sub">انقر على أي صف لعرض التفاصيل الكاملة</p></div>
+        <button class="link-btn" type="button" data-go="sales">السجل الكامل ${ico('chevLeft', 14)}</button>
+      </div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>المرجع</th><th>العملية والطرف</th><th>التفاصيل</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="5" class="empty">لا توجد عمليات مسجلة بعد</td></tr>`}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card">
+        <div class="card-h"><h2>تنبيهات المتابعة</h2><span class="pill ${ready.length ? 'pos' : 'neutral'}">${ready.length}</span></div>
+        ${ready.length ? ready.map(s => {
+          const farmer = farmerById(s.farmerId);
+          const carrier = carrierById(s.carrierId);
+          const due = shipDueRemaining(s.id);
+          return `<div class="alert-item">
+            <span class="ico pos">${ico('checkCircle', 18)}</span>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+                <b style="font-size:13.5px">جاهزة للتسوية</b>
+                <span class="code">${s.id}</span>
+              </div>
+              <p>شحنة ${esc(farmer.name)} (الناقل: ${esc(carrier.name)}) بيعت بالكامل. المستحق المتبقي: <b class="num">${money(due)}</b> د.م</p>
+              <button class="btn pri sm" type="button" data-settle-ship="${s.id}">تسوية الناقل</button>
+            </div>
+          </div>`;
+        }).join('') : `<div class="empty" style="padding:20px 10px">كل الشحنات المباعة تمت تسويتها.</div>`}
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>مخزون الشحنات النشطة</h2><button class="link-btn" type="button" data-go="shipments">الكل ${ico('chevLeft', 14)}</button></div>
+        ${act.length ? act.slice(0, 4).map(s => {
+          const farmer = farmerById(s.farmerId);
+          const pct = Math.round(s.sold / s.recv * 100);
+          return `<div class="list-row">
+            <span class="ico jute">${ico('sacks', 20)}</span>
+            <div class="grow">
+              <b>${esc(farmer.name)} · ${esc(farmer.origin)}</b>
+              <span class="code">${s.id}</span>
+              <div class="prog" style="margin-top:6px"><i style="width:${pct}%"></i></div>
+            </div>
+            <div style="text-align:left">
+              <b class="num" style="font:700 18px var(--font);color:var(--pos-ink)">${shipRemBags(s)}</b>
+              <span class="s">متبقٍ</span>
+            </div>
+          </div>`;
+        }).join('') : `<div class="empty" style="padding:18px 0">لا توجد شحنات نشطة حالياً</div>`}
+      </section>
+    </div>
+  </div>`;
+}
+
+function vShipments() {
+  const q = state.query.toLowerCase();
+  const topBar = `<div class="toolbar">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" aria-selected="${state.shipTab === 'ships'}" data-ship-tab="ships">الشحنات (${S.ships.length})</button>
+      <button type="button" role="tab" aria-selected="${state.shipTab === 'trips'}" data-ship-tab="trips">الرحلات (${S.trips.length})</button>
+    </div>
+    <button class="btn pos" type="button" data-open="trip">${ico('truck', 16)}وصول رحلة جديدة</button>
+  </div>`;
+
+  if (state.shipTab === 'trips') {
+    const trips = S.trips.filter(t => {
+      if (!q) return true;
+      const carrier = carrierById(t.carrierId).name;
+      return (t.id + ' ' + carrier + ' ' + t.shipIds.join(' ')).toLowerCase().includes(q);
+    });
+    return `${topBar}
+    <section class="card">
+      <div class="card-h"><div><h2>سجل الرحلات</h2><p class="sub">كل رحلة تُنشئ شحنة مستقلة لكل فلاح</p></div></div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>مرجع الرحلة</th><th>الناقل والتاريخ</th><th>الأكياس المستلمة</th><th>عدد الشحنات</th><th>الشحنات المرتبطة</th></tr></thead>
+          <tbody>${trips.length ? trips.map(t => {
+            const carrier = carrierById(t.carrierId);
+            const bags = t.shipIds.reduce((a, sid) => a + (shipById(sid)?.recv || 0), 0);
+            return `<tr>
+              <td><span class="code">${t.id}</span></td>
+              <td><div class="party"><span class="ico jute">${ico('truck', 16)}</span><div><b>${esc(carrier.name)}</b><span>${t.date}</span></div></div></td>
+              <td><b class="num">${bags}</b> كيس</td>
+              <td>${t.shipIds.length} شحنة</td>
+              <td><div style="display:flex;gap:6px;flex-wrap:wrap">${t.shipIds.map(sid => `<button type="button" class="pill neutral" style="cursor:pointer" data-ship-detail="${sid}"><span class="code" style="color:inherit">${sid}</span></button>`).join('')}</div></td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="5" class="empty">لا توجد رحلات مطابقة</td></tr>`}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  const list = S.ships.filter(s => {
+    const st = shipStatus(s);
+    if (state.shipFilter !== 'all' && st !== state.shipFilter) return false;
+    if (!q) return true;
+    const f = farmerById(s.farmerId), c = carrierById(s.carrierId);
+    return (s.id + ' ' + f.name + ' ' + f.origin + ' ' + c.name + ' ' + s.tripId).toLowerCase().includes(q);
+  });
+  const filters = { all: 'الكل', active: 'قيد البيع', ready: 'جاهزة للتسوية', settled: 'مسوّاة' };
+  return `${topBar}
+  <div class="chips" role="group" aria-label="تصفية الشحنات">
+    ${Object.entries(filters).map(([k, lbl]) =>
+      `<button type="button" class="chip" data-sf="${k}" aria-pressed="${state.shipFilter === k}">${lbl}</button>`
+    ).join('')}
+  </div>
+  ${list.length ? `<div class="ship-grid">${list.map(shipCard).join('')}</div>`
+    : `<div class="card empty"><div class="e-ico">${ico('sacks', 22)}</div>لا توجد شحنات مطابقة للبحث أو التصفية.</div>`}`;
+}
+
+function vSales() {
+  const q = state.query.toLowerCase();
+  const topBar = `<div class="toolbar">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" aria-selected="${state.salesTab === 'invoices'}" data-sales-tab="invoices">الفواتير (${S.invoices.length})</button>
+      <button type="button" role="tab" aria-selected="${state.salesTab === 'customers'}" data-sales-tab="customers">الزبائن (${S.customers.length})</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" type="button" data-open="pay">${ico('cash', 16)}تسجيل تحصيل</button>
+      <button class="btn pos" type="button" data-open="sale">${ico('plus', 16)}فاتورة جديدة</button>
+    </div>
+  </div>`;
+
+  if (state.salesTab === 'customers') {
+    const custs = S.customers.filter(c => !q || (c.id + ' ' + c.name + ' ' + (c.phone || '')).toLowerCase().includes(q));
+    return `${topBar}
+    <section class="grid g3">
+      ${kpiCard('إجمالي الزبائن', 'users', 'info', S.customers.length, 'زبون', 'حسابات مسجلة محلياً')}
+      ${kpiCard('إجمالي الديون', 'receipt', 'warn', money(totalCustomerDebt()), 'د.م', `على ${debtors().length} زبائن`)}
+      ${kpiCard('أرصدة مسبقة (دائنة)', 'wallet', 'pos', money(totalCustomerCredit()), 'د.م', 'دفعات مقدمة غير مخصصة')}
+    </section>
+    <section class="card">
+      <div class="card-h"><div><h2>حسابات الزبائن</h2><p class="sub">انقر على أي زبون لعرض الفواتير والتحصيلات</p></div></div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>المرجع</th><th>الزبون</th><th>إجمالي المشتريات</th><th>الدين المتبقي</th><th>الرصيد / إجراء</th></tr></thead>
+          <tbody>${custs.map(c => {
+            const debt = customerDebt(c.id);
+            const gross = customerGross(c.id);
+            return `<tr class="clickable" data-cust-detail="${c.id}">
+              <td><span class="code">${c.id}</span></td>
+              <td><div class="party"><span class="av-soft ${debt > 0 ? 'warn' : 'pos'}">${c.name[0]}</span><div><b>${esc(c.name)}</b><span>${esc(c.phone || '—')}</span></div></div></td>
+              <td><span class="num">${money(gross)}</span> <span class="cur">د.م</span></td>
+              <td class="amt"><span class="num" style="color:${debt > 0 ? 'var(--warn)' : 'var(--pos-ink)'}">${money(debt)}</span> <span class="cur">د.م</span></td>
+              <td>${c.credit > 0 ? `<span class="pill pos">رصيد +${money(c.credit)}</span>` : debt > 0 ? `<button class="btn soft sm" type="button" data-collect-cust="${c.id}">تحصيل</button>` : `<span class="pill neutral">خالص</span>`}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  const list = S.invoices.filter(inv => {
+    const st = invStatus(inv);
+    if (state.salesFilter !== 'all' && st !== state.salesFilter) return false;
+    if (!q) return true;
+    const cust = customerById(inv.customerId).name;
+    return (inv.id + ' ' + cust + ' ' + inv.lines.map(l => l.shipId).join(' ')).toLowerCase().includes(q);
+  });
+  const filters = { all: 'الكل', paid: 'مدفوعة', partial: 'جزئية', unpaid: 'غير مدفوعة' };
+  const totalUnpaidAmt = S.invoices.reduce((a, inv) => a + invRem(inv), 0);
+
+  return `${topBar}
+  <section class="grid g4">
+    ${kpiCard('عدد الفواتير', 'receipt', 'info', S.invoices.length, 'فاتورة', `اليوم: ${todayInvoices().length}`)}
+    ${kpiCard('المبيعات الإجمالية', 'trendUp', 'pos', money(totalGrossSales()), 'د.م', 'بالوزن الفعلي × السعر')}
+    ${kpiCard('المقبوض من الفواتير', 'arrowIn', 'pos', money(S.invoices.reduce((a, i) => a + (i.paid || 0), 0)), 'د.م', 'مبالغ مدفوعة فعلياً')}
+    ${kpiCard('المتبقي غير المدفوع', 'clock', 'warn', money(totalUnpaidAmt), 'د.م', 'يظهر ضمن ديون الزبائن')}
+  </section>
+  <div class="chips" role="group">
+    ${Object.entries(filters).map(([k, lbl]) =>
+      `<button type="button" class="chip" data-vf="${k}" aria-pressed="${state.salesFilter === k}">${lbl}</button>`
+    ).join('')}
+  </div>
+  <section class="card">
+    <div class="card-h"><div><h2>سجل الفواتير</h2><p class="sub">انقر على الفاتورة لعرض أسطر الشحنات والأوزان</p></div></div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>المرجع</th><th>الزبون</th><th>الكمية</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+        <tbody>${list.length ? list.map(invoiceRow).join('') : `<tr><td colspan="5" class="empty">لا توجد فواتير مطابقة.</td></tr>`}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
+function vFinance() {
+  const dd = debtors();
+  const debtTot = totalCustomerDebt() || 1;
+  const cols = ['#BE123C', '#B45309', '#1E4E8C', '#0D9468', '#64748B'];
+  const ready = readyShips();
+  const topBar = `<div class="toolbar">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" aria-selected="${state.finTab === 'overview'}" data-fin-tab="overview">الملخص المالي</button>
+      <button type="button" role="tab" aria-selected="${state.finTab === 'collections'}" data-fin-tab="collections">التحصيلات (${S.receipts.length})</button>
+      <button type="button" role="tab" aria-selected="${state.finTab === 'settlements'}" data-fin-tab="settlements">التسويات والمطالبات (${S.settlements.length})</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost sm" type="button" data-open="claim">${ico('alert', 15)}مطالبة غير نقدية</button>
+      <button class="btn pos sm" type="button" data-open="pay">${ico('cash', 15)}تسجيل تحصيل</button>
+      <button class="btn pri sm" type="button" data-open="settle">${ico('handshake', 15)}تسوية ناقل</button>
+    </div>
+  </div>`;
+
+  const kpis = `<section class="grid g4">
+    ${kpiCard('المبيعات الإجمالية', 'receipt', 'info', money(totalGrossSales()), 'د.م', 'قبل التحصيل أو التسوية')}
+    ${kpiCard('التحصيلات الفعلية', 'arrowIn', 'pos', money(totalActualCollections()), 'د.م', 'يشمل الأرصدة المسبقة')}
+    ${kpiCard('ديون الزبائن', 'clock', 'warn', money(totalCustomerDebt()), 'د.م', `أرصدة مسبقة: ${money(totalCustomerCredit())} د.م`)}
+    ${kpiCard('المستحق للناقلين', 'handshake', 'info', money(totalPendingSettle()), 'د.م', `مسلّم قبل التحصيل: ${money(totalAdvancedBeforeCollection())} د.م`)}
+  </section>`;
+
+  if (state.finTab === 'collections') {
+    return `${topBar}${kpis}
+    <section class="card">
+      <div class="card-h"><div><h2>سجل التحصيلات الفعلية</h2><p class="sub">الدفعات المقبوضة من الزبائن مخصصة على أقدم الفواتير</p></div></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>المرجع</th><th>الزبون والطريقة</th><th>ملاحظة</th><th>المبلغ</th><th>التصنيف</th></tr></thead>
+        <tbody>${S.receipts.length ? S.receipts.map(r => {
+          const c = customerById(r.customerId);
+          return `<tr>
+            <td><span class="code">${r.id}</span></td>
+            <td><div class="party"><span class="ico pos">${ico('arrowIn', 16)}</span><div><b>${esc(c.name)}</b><span>${r.date} · ${r.time} · ${esc(r.method)}</span></div></div></td>
+            <td>${esc(r.note || '—')}</td>
+            <td class="amt in"><span class="num">+${money(r.amount)}</span> <span class="cur">د.م</span></td>
+            <td><span class="pill pos">نقد مقبوض</span></td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="5" class="empty">لا توجد تحصيلات مسجلة</td></tr>`}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  if (state.finTab === 'settlements') {
+    return `${topBar}
+    <div class="notice warn">${ico('alert', 17)}<div><b>قاعدة فصل النقد عن المطالبات:</b> التسوية العادية تُتاح فقط بعد بيع الشحنة بالكامل (بصرف النظر عن دفع الزبون). أما <b>المطالبة غير النقدية</b> فلا تُعدّ نقداً مقبوضاً بأي حال.</div></div>
+    <section class="grid g3">
+      ${kpiCard('إجمالي التسليمات الفعلية', 'arrowOut', 'info', money(totalCarrierHandoffs()), 'د.م', 'دفعات مسلّمة للناقلين')}
+      ${kpiCard('مسلّم قبل تحصيل الزبون', 'clock', 'warn', money(totalAdvancedBeforeCollection()), 'د.م', 'مبالغ مقدمة من المحل')}
+      ${kpiCard('مطالبات غير نقدية', 'alert', 'neg', money(totalCarrierClaims()), 'د.م', 'تسويات ليست نقداً مقبوضاً')}
+    </section>
+    <section class="card">
+      <div class="card-h"><div><h2>سجل حركات الناقلين</h2><p class="sub">يشمل التسليمات النقدية والمطالبات غير النقدية بشكل منفصل</p></div></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>المرجع</th><th>الناقل والشحنة</th><th>البيان</th><th>المبلغ</th><th>النوع</th></tr></thead>
+        <tbody>${S.settlements.length ? S.settlements.map(st => {
+          const c = carrierById(st.carrierId);
+          const isClaim = st.type === 'claim';
+          return `<tr>
+            <td><span class="code">${st.id}</span></td>
+            <td><div class="party"><span class="ico ${isClaim ? 'neg' : 'info'}">${ico(isClaim ? 'alert' : 'handshake', 16)}</span><div><b>${esc(c.name)}</b><span class="code">${st.shipId}</span></div></div></td>
+            <td>${esc(st.note || '—')} <span style="font-size:12px;color:var(--ink-3)">(${st.date})</span></td>
+            <td class="amt"><span class="num">${money(st.amount)}</span> <span class="cur">د.م</span></td>
+            <td><span class="pill ${isClaim ? 'neg' : 'info'}">${isClaim ? 'مطالبة غير نقدية' : 'تسليم نقدي'}</span></td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="5" class="empty">لا توجد حركات مسجلة</td></tr>`}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  return `${topBar}${kpis}
+  <div class="notice info">${ico('info', 17)}<div>المبالغ الظاهرة أعلاه منفصلة مالياً: إجمالي المبيعات لا يساوي التحصيل الفعلي، والمطالبات غير النقدية (<b class="num">${money(totalCarrierClaims())}</b> د.م) مفصولة تماماً عن النقد.</div></div>
+  <div class="split">
+    <section class="card">
+      <div class="card-h"><div><h2>ديون الزبائن</h2><p class="sub">توزيع الديون حسب الزبون</p></div><button class="btn pos sm" type="button" data-open="pay">${ico('plus', 14)}تحصيل</button></div>
+      ${dd.length ? `
+        <div class="age" aria-hidden="true">${dd.map((c, i) => `<i style="width:${(c.debt / debtTot * 100).toFixed(1)}%;background:${cols[i % cols.length]}"></i>`).join('')}</div>
+        <div class="legend">${dd.map((c, i) => `<span><b style="background:${cols[i % cols.length]}"></b>${esc(c.name)}</span>`).join('')}</div>
+        <div style="margin-top:12px">${dd.map(c => `
+          <div class="list-row">
+            <span class="av-soft warn">${c.name[0]}</span>
+            <div class="grow"><b>${esc(c.name)}</b><span class="code">${c.id}</span></div>
+            <b class="num" style="font:700 15px var(--font)">${money(c.debt)} <span class="cur">د.م</span></b>
+            <button class="btn ghost sm" type="button" data-collect-cust="${c.id}">تحصيل</button>
+          </div>`).join('')}
+        </div>` : `<div class="empty">لا توجد ديون مستحقة على أي زبون.</div>`}
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>شحنات جاهزة للتسوية</h2><p class="sub">بيعت بالكامل ومستعدة لتسليم المستحق</p></div></div>
+      ${ready.length ? ready.map(s => {
+        const c = carrierById(s.carrierId), f = farmerById(s.farmerId), due = shipDueRemaining(s.id);
+        return `<div class="list-row">
+          <span class="ico pos">${ico('sacks', 20)}</span>
+          <div class="grow"><b>${esc(c.name)}</b><span class="s">${esc(f.name)} · <span class="code">${s.id}</span></span></div>
+          <div style="text-align:left">
+            <b class="num" style="font:700 15px var(--font)">${money(due)} <span class="cur">د.م</span></b>
+            <div style="margin-top:4px"><button class="btn pri sm" type="button" data-settle-ship="${s.id}">تسوية</button></div>
+          </div>
+        </div>`;
+      }).join('') : `<div class="empty">لا توجد تسويات معلقة حالياً.</div>`}
+    </section>
+  </div>`;
+}
+
+function vMore() {
+  if (state.moreSub) return vMoreSub(state.moreSub);
+  const items = [
+    ['carriers', 'truck', 'jute', 'الناقلون', `${S.carriers.length} ناقلين · الأرصدة والمستحقات`],
+    ['farmers', 'sprout', 'pos', 'الفلاحون', `${S.farmers.length} فلاحين · مرجع مصدر الشحنة فقط`],
+    ['reports', 'report', 'info', 'الكشوف والتقارير', 'ملخص النقد المسجل وحسابات الشحنات'],
+    ['audit', 'history', 'warn', 'سجل التدقيق', `${S.audit.length} عملية موثقة بالتاريخ والمرجع`],
+    ['settings', 'settings', 'info', 'الإعدادات', `السعر الافتراضي: ${S.settings.defaultPrice} د.م/كغ`],
+    ['backup', 'download', 'jute', 'النسخة الاحتياطية', 'تصدير أو استرجاع ملف البيانات JSON']
+  ];
+  return `
+  <div class="more-grid">
+    ${items.map(([k, i, t, title, sub]) => `
+      <button type="button" class="more-card" data-more-sub="${k}">
+        <span class="ico ${t}" style="width:46px;height:46px">${ico(i, 22)}</span>
+        <div><b>${title}</b><span class="s">${sub}</span></div>
+        <span class="chev">${ico('chevLeft', 18)}</span>
+      </button>`).join('')}
+  </div>
+  <div class="notice info">${ico('shield', 17)}<div>هذه النسخة تعمل <b>محلياً بالكامل داخل المتصفح</b> (بدون مزامنة بين الأجهزة). استخدم «النسخة الاحتياطية» لحفظ بياناتك بشكل دوري.</div></div>`;
+}
+
+function vMoreSub(sub) {
+  const back = `<div class="toolbar"><button type="button" class="btn ghost sm" data-more-sub="">العودة إلى المزيد</button></div>`;
+
+  if (sub === 'carriers') {
+    return `${back}<section class="card"><div class="card-h"><div><h2>الناقلون</h2><p class="sub">إجمالي المبيعات والتسليمات والمطالبات لكل ناقل</p></div></div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>المرجع</th><th>الناقل</th><th>الشحنات</th><th>المسلّم</th><th>المتبقي / مطالبات</th></tr></thead>
+      <tbody>${S.carriers.map(c => {
+        const ships = S.ships.filter(s => s.carrierId === c.id);
+        const handoff = S.settlements.filter(x => x.carrierId === c.id && x.type === 'handoff').reduce((a, x) => a + x.amount, 0);
+        const claims = S.settlements.filter(x => x.carrierId === c.id && x.type === 'claim').reduce((a, x) => a + x.amount, 0);
+        const due = ships.filter(s => shipStatus(s) === 'ready').reduce((a, s) => a + shipDueRemaining(s.id), 0);
+        return `<tr>
+          <td><span class="code">${c.id}</span></td>
+          <td><div class="party"><span class="ico jute">${ico('truck', 16)}</span><div><b>${esc(c.name)}</b><span>${esc(c.phone)}</span></div></div></td>
+          <td>${ships.length} شحنة</td>
+          <td class="amt"><span class="num">${money(handoff)}</span> <span class="cur">د.م</span></td>
+          <td>${due > 0 ? `<span class="pill warn">مستحق ${money(due)}</span>` : `<span class="pill pos">خالص</span>`} ${claims > 0 ? `<span class="pill neg">مطالبة ${money(claims)}</span>` : ''}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div></section>`;
+  }
+
+  if (sub === 'farmers') {
+    return `${back}
+    <div class="notice info">${ico('info', 17)}<div>حسب قواعد العمل: الفلاح يُستخدم كمرجع لتحديد مصدر الشحنة فقط، بدون حساب مالي أو مدفوعات.</div></div>
+    <section class="card"><div class="card-h"><h2>الفلاحون (مرجع المصدر)</h2></div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>المرجع</th><th>الاسم</th><th>المنطقة</th><th>عدد الشحنات</th><th>إجمالي الأكياس</th></tr></thead>
+      <tbody>${S.farmers.map(f => {
+        const ships = S.ships.filter(s => s.farmerId === f.id);
+        const bags = ships.reduce((a, s) => a + s.recv, 0);
+        return `<tr>
+          <td><span class="code">${f.id}</span></td>
+          <td><b>${esc(f.name)}</b></td>
+          <td>${esc(f.origin)}</td>
+          <td>${ships.length} شحنة</td>
+          <td><b class="num">${bags}</b> كيس</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div></section>`;
+  }
+
+  if (sub === 'reports') {
+    const netCash = totalActualCollections() - totalCarrierHandoffs();
+    return `${back}
+    <section class="card">
+      <div class="card-h"><div><h2>ملخص النقد المسجل</h2><p class="sub">فصل واضح بين النقد الفعلي والمطالبات غير النقدية والديون</p></div></div>
+      <div class="kv-grid">
+        <div class="kv"><span>المبيعات الإجمالية</span><b class="num">${money(totalGrossSales())} د.م</b></div>
+        <div class="kv"><span>التحصيلات الفعلية</span><b class="num pos">${money(totalActualCollections())} د.م</b></div>
+        <div class="kv"><span>التسليمات للناقلين</span><b class="num">${money(totalCarrierHandoffs())} د.م</b></div>
+        <div class="kv"><span>صافي النقد المسجل</span><b class="num ${netCash >= 0 ? 'pos' : 'warn'}">${money(netCash)} د.م</b></div>
+        <div class="kv"><span>ديون الزبائن</span><b class="num warn">${money(totalCustomerDebt())} د.م</b></div>
+        <div class="kv"><span>مطالبات غير نقدية</span><b class="num">${money(totalCarrierClaims())} د.م</b></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-h"><h2>كشف الشحنات المختصر</h2></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>الشحنة</th><th>الفلاح والناقل</th><th>الأكياس (م/م/ب)</th><th>المبيعات</th><th>الحالة</th></tr></thead>
+        <tbody>${S.ships.map(s => `
+          <tr class="clickable" data-ship-detail="${s.id}">
+            <td><span class="code">${s.id}</span></td>
+            <td><b>${esc(farmerById(s.farmerId).name)}</b><span style="display:block;font-size:12px;color:var(--ink-3)">${esc(carrierById(s.carrierId).name)}</span></td>
+            <td class="num">${s.recv} / ${s.sold} / ${shipRemBags(s)}</td>
+            <td class="amt"><span class="num">${money(shipGrossSales(s.id))}</span> <span class="cur">د.م</span></td>
+            <td>${shipStatusPill(shipStatus(s))}</td>
+          </tr>`).join('')}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  if (sub === 'audit') {
+    return `${back}<section class="card">
+      <div class="card-h"><div><h2>سجل التدقيق</h2><p class="sub">توثيق جميع الإضافات والفواتير والتحصيلات والتسويات</p></div></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>المعرف</th><th>نوع العملية</th><th>التفاصيل</th><th>المرجع</th><th>الوقت</th></tr></thead>
+        <tbody>${S.audit.map(a => `
+          <tr>
+            <td><span class="code">${a.id}</span></td>
+            <td><span class="pill neutral">${esc(a.action)}</span></td>
+            <td>${esc(a.detail)}</td>
+            <td><span class="code">${a.ref}</span></td>
+            <td class="num" style="font-size:12px;color:var(--ink-3)">${a.date} ${a.time}</td>
+          </tr>`).join('')}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  if (sub === 'settings') {
+    return `${back}<section class="card" style="max-width:560px">
+      <div class="card-h"><div><h2>إعدادات المحل</h2><p class="sub">التعديلات تُحفظ فوراً في المتصفح</p></div></div>
+      <form id="settingsForm" style="display:flex;flex-direction:column;gap:14px">
+        <div class="f"><label for="setShop">اسم المحل</label><input id="setShop" value="${esc(S.settings.shopName)}"></div>
+        <div class="f"><label for="setPrice">السعر الافتراضي للكيلو (د.م)</label><input id="setPrice" type="number" min="1" step="0.5" value="${S.settings.defaultPrice}" inputmode="decimal"><div class="help">يُستخدم تلقائياً عند إضافة سطر جديد في فاتورة بيع، مع إمكانية تعديله لكل سطر.</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn pri" type="submit">حفظ الإعدادات</button>
+          <button class="btn danger" type="button" id="resetDemoBtn">إعادة بيانات العرض الافتراضية</button>
+        </div>
+      </form>
+    </section>`;
+  }
+
+  if (sub === 'backup') {
+    return `${back}<section class="card" style="max-width:580px">
+      <div class="card-h"><div><h2>النسخة الاحتياطية</h2><p class="sub">احفظ ملف JSON على جهازك أو استرجعه عند الحاجة</p></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn pri" type="button" id="exportBtn">${ico('download', 16)}تنزيل نسخة احتياطية (JSON)</button>
+        <label class="btn ghost" style="cursor:pointer">${ico('upload', 16)}<span>استرجاع ملف JSON</span><input type="file" id="importInput" accept="application/json" hidden></label>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:12px">آخر تحديث محفوظ محلياً في المتصفح: ${S.ships.length} شحنات · ${S.invoices.length} فواتير · ${S.receipts.length} تحصيلات.</p>
+    </section>`;
+  }
+  return back;
+}
+
+const RENDERERS = { home: vHome, shipments: vShipments, sales: vSales, finance: vFinance, more: vMore };
+const SUB_TITLES = {
+  carriers: 'الناقلون', farmers: 'الفلاحون', reports: 'الكشوف والتقارير',
+  audit: 'سجل التدقيق', settings: 'الإعدادات', backup: 'النسخة الاحتياطية'
+};
+
+/* ============ RENDER SHELL ============ */
+function render() {
+  const readyCount = readyShips().length;
+  const pageTitle = state.view === 'more' && state.moreSub ? SUB_TITLES[state.moreSub] : VIEWS.find(v => v[0] === state.view)[1];
+  $('#pageTitle').textContent = pageTitle;
+  $('#pageSub').textContent = TODAY_LABEL;
+  $('#shopNameLabel').textContent = S.settings.shopName;
+
+  $('#railNav').innerHTML = `<div class="nav-sec">الأقسام</div>` + VIEWS.map(([id, label, ic]) =>
+    `<a href="#${id}" ${state.view === id ? 'aria-current="page"' : ''}>${ico(ic, 19)}<span>${label}</span>${id === 'finance' && readyCount ? `<span class="badge">${readyCount}</span>` : ''}</a>`
+  ).join('');
+
+  $('#tabbar').innerHTML = VIEWS.map(([id, label, ic]) =>
+    `<a href="#${id}" ${state.view === id ? 'aria-current="page"' : ''}>${ico(ic, 20)}<span>${label}</span>${id === 'finance' && readyCount ? `<i class="t-dot" aria-hidden="true"></i>` : ''}</a>`
+  ).join('');
+
+  const ac = $('#alertCount');
+  ac.textContent = readyCount;
+  ac.style.display = readyCount ? '' : 'none';
+
+  $('#page').innerHTML = `<div class="view">${RENDERERS[state.view]()}</div>`;
+  bindChartTooltip();
+  bindMoreForms();
+}
+
+function go(view, opts = {}) {
+  if (!RENDERERS[view]) view = 'home';
+  state.view = view;
+  if (view !== 'more') state.moreSub = null;
+  Object.assign(state, opts);
+  if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function bindChartTooltip() {
+  const tip = $('#chartTip');
+  if (!tip) return;
+  document.querySelectorAll('.chart-hit').forEach(dot => {
+    dot.addEventListener('mouseenter', () => {
+      tip.innerHTML = `<b>${dot.dataset.l}</b><br><span class="num">${money(dot.dataset.v)} د.م</span>`;
+      tip.style.left = dot.dataset.x + '%';
+      tip.classList.add('on');
+    });
+    dot.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  });
+}
+
+function bindMoreForms() {
+  const sf = $('#settingsForm');
+  if (sf) {
+    sf.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#setShop').value.trim();
+      const price = parseFloat($('#setPrice').value);
+      if (!name || !(price > 0)) return toast('أدخل اسماً وسعراً صحيحين', 'warn');
+      S.settings.shopName = name;
+      S.settings.defaultPrice = price;
+      addAudit('تعديل إعدادات', 'SETTINGS', `تحديث السعر الافتراضي إلى ${price} د.م/كغ`);
+      saveState();
+      render();
+      toast('تم حفظ الإعدادات');
+    });
+  }
+  const rb = $('#resetDemoBtn');
+  if (rb) {
+    rb.addEventListener('click', () => {
+      if (!confirm('هل تريد استرجاع بيانات العرض الافتراضية وحذف التعديلات الحالية؟')) return;
+      S = createSeed();
+      saveState();
+      render();
+      toast('تمت إعادة البيانات الافتراضية', 'info');
+    });
+  }
+  const eb = $('#exportBtn');
+  if (eb) {
+    eb.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sok-v12-backup-${TODAY_ISO}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('تم تنزيل النسخة الاحتياطية');
+    });
+  }
+  const ii = $('#importInput');
+  if (ii) {
+    ii.addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!data.ships || !data.invoices || !data.customers) throw new Error('bad');
+          S = data;
+          saveState();
+          render();
+          toast('تم استرجاع النسخة الاحتياطية بنجاح');
+        } catch (_) {
+          toast('ملف النسخة الاحتياطية غير صالح', 'warn');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+}
+
+/* ============ DIALOG: MULTI-LINE NEW INVOICE ============ */
+let saleLines = [];
+function openSaleDialog(preShipId = '') {
+  const act = activeShips();
+  if (!act.length) return toast('لا توجد شحنات متاحة بها أكياس للبيع', 'warn');
+  const defaultShip = preShipId && act.some(s => s.id === preShipId) ? preShipId : act[0].id;
+  saleLines = [{ shipId: defaultShip, bags: 5, kg: 50, price: S.settings.defaultPrice }];
+  const dlg = $('#dSale');
+  dlg.innerHTML = `<form id="saleForm">
+    <div class="dlg-hd">
+      <div><h2>فاتورة بيع جديدة</h2><p>يمكنك إضافة أكثر من شحنة في نفس الفاتورة. المبلغ يُحسب بالوزن × السعر.</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="row2">
+        <div class="f"><label for="slCust">الزبون</label><select id="slCust">${S.customers.map(c => `<option value="${c.id}">${esc(c.name)} (${c.id})</option>`).join('')}</select></div>
+        <div class="f"><label for="slDate">تاريخ الفاتورة</label><input id="slDate" type="date" value="${TODAY_ISO}"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:13.5px">أسطر الشحنات</b>
+        <button type="button" class="btn soft sm" id="addSaleLine">${ico('plus', 14)}إضافة شحنة أخرى</button>
+      </div>
+      <div id="saleLinesWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div class="row2" style="align-items:end">
+        <div class="f"><label for="slPaid">المبلغ المدفوع الآن (د.م)</label><input id="slPaid" type="number" min="0" step="1" value="" placeholder="0 = غير مدفوعة" inputmode="numeric"></div>
+        <label class="chk" style="min-height:44px"><input type="checkbox" id="slFull" checked> دفع المبلغ كاملاً</label>
+      </div>
+      <div class="sum-box">
+        <div class="sum-row"><span>مجموع الأكياس / الوزن</span><span id="slQtySum" class="num">0 كيس · 0 كغ</span></div>
+        <div class="sum-row total"><span>إجمالي الفاتورة</span><span><span id="slTotSum" class="num">0</span> <span class="cur">د.م</span></span></div>
+        <div class="sum-row"><span>المتبقي كدين على الزبون</span><span id="slDebtSum" class="num">0 د.م</span></div>
+      </div>
+      <div class="err" id="slErr" role="alert"></div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn pos" id="slSubmit">تأكيد وحفظ الفاتورة</button>
+    </div>
+  </form>`;
+
+  function drawLines() {
+    const opts = sId => act.map(s => `<option value="${s.id}" ${s.id === sId ? 'selected' : ''}>${esc(farmerById(s.farmerId).name)} · ${s.id.slice(-7)} (متبقي ${shipRemBags(s)} كيس)</option>`).join('');
+    $('#saleLinesWrap').innerHTML = saleLines.map((ln, idx) => `
+      <div class="line-card" data-idx="${idx}">
+        <div class="line-card-hd">
+          <span>سطر #${idx + 1} · المجموع: <b class="num" style="color:var(--ink)">${money((+ln.kg || 0) * (+ln.price || 0))} د.م</b></span>
+          ${saleLines.length > 1 ? `<button type="button" class="rm-btn" data-rm-line="${idx}" aria-label="حذف السطر">${ico('trash', 14)}</button>` : ''}
+        </div>
+        <div class="f"><label>الشحنة</label><select data-lf="shipId">${opts(ln.shipId)}</select></div>
+        <div class="row3">
+          <div class="f"><label>عدد الأكياس</label><input data-lf="bags" type="number" min="1" step="1" value="${ln.bags}" inputmode="numeric"></div>
+          <div class="f"><label>الوزن المقاس (كغ)</label><input data-lf="kg" type="number" min="0.5" step="0.5" value="${ln.kg}" inputmode="decimal"></div>
+          <div class="f"><label>السعر/كغ (د.م)</label><input data-lf="price" type="number" min="1" step="0.5" value="${ln.price}" inputmode="decimal"></div>
+        </div>
+      </div>`).join('');
+    calcSale();
+  }
+
+  function calcSale() {
+    const tot = saleLines.reduce((a, l) => a + ((+l.kg || 0) * (+l.price || 0)), 0);
+    const bags = saleLines.reduce((a, l) => a + (+l.bags || 0), 0);
+    const kg = saleLines.reduce((a, l) => a + (+l.kg || 0), 0);
+    if ($('#slFull').checked) $('#slPaid').value = Math.round(tot);
+    const paid = Math.min(tot, Math.max(0, +$('#slPaid').value || 0));
+    $('#slQtySum').textContent = `${bags} كيس · ${kg} كغ`;
+    $('#slTotSum').textContent = money(tot);
+    $('#slDebtSum').textContent = `${money(Math.max(0, tot - paid))} د.م`;
+
+    // Validate bag stock per shipment
+    const used = {};
+    let err = '';
+    for (const l of saleLines) {
+      if (!(+l.bags > 0) || !(+l.kg > 0) || !(+l.price > 0)) { err = 'يرجى إدخال عدد أكياس ووزن وسعر صحيح لكل سطر.'; break; }
+      used[l.shipId] = (used[l.shipId] || 0) + (+l.bags);
+      const s = shipById(l.shipId);
+      if (!s || used[l.shipId] > shipRemBags(s)) {
+        err = `الكمية المطلوبة من ${l.shipId} تتجاوز المتبقي (${s ? shipRemBags(s) : 0} كيس).`;
+        break;
+      }
+    }
+    if (!err && (+$('#slPaid').value || 0) > tot) err = 'المبلغ المدفوع أكبر من إجمالي الفاتورة.';
+    $('#slErr').textContent = err;
+    $('#slSubmit').disabled = !!err;
+  }
+
+  $('#addSaleLine').addEventListener('click', () => {
+    saleLines.push({ shipId: act[0].id, bags: 1, kg: 10, price: S.settings.defaultPrice });
+    drawLines();
+  });
+  $('#saleLinesWrap').addEventListener('input', e => {
+    const card = e.target.closest('.line-card');
+    if (!card) return;
+    const idx = +card.dataset.idx;
+    const f = e.target.dataset.lf;
+    if (f) {
+      saleLines[idx][f] = f === 'shipId' ? e.target.value : e.target.value;
+      card.querySelector('.line-card-hd b').textContent = `${money((+saleLines[idx].kg || 0) * (+saleLines[idx].price || 0))} د.م`;
+      calcSale();
+    }
+  });
+  $('#saleLinesWrap').addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm-line]');
+    if (!rm) return;
+    saleLines.splice(+rm.dataset.rmLine, 1);
+    drawLines();
+  });
+  $('#slFull').addEventListener('change', calcSale);
+  $('#slPaid').addEventListener('input', () => { $('#slFull').checked = false; calcSale(); });
+
+  $('#saleForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = 'IV-' + (S.counters.iv++);
+    const custId = $('#slCust').value;
+    const date = $('#slDate').value || TODAY_ISO;
+    const cleanLines = saleLines.map(l => ({ shipId: l.shipId, bags: +l.bags, kg: +l.kg, price: +l.price }));
+    const tot = cleanLines.reduce((a, l) => a + l.kg * l.price, 0);
+    const paid = $('#slFull').checked ? Math.round(tot) : Math.min(Math.round(tot), Math.max(0, Math.round(+$('#slPaid').value || 0)));
+    S.invoices.unshift({ id, date, time: nowTime(), customerId: custId, paid, lines: cleanLines });
+    let newlyReady = 0;
+    cleanLines.forEach(l => {
+      const s = shipById(l.shipId);
+      if (s) {
+        s.sold += l.bags;
+        if (shipRemBags(s) === 0) newlyReady++;
+      }
+    });
+    addAudit('فاتورة بيع', id, `فاتورة لـ ${customerById(custId).name} بقيمة ${money(tot)} د.م (${cleanLines.length} أسطر)`);
+    saveState();
+    dlg.close();
+    render();
+    toast(`تم تسجيل الفاتورة ${id}` + (newlyReady ? ' · شحنة أصبحت جاهزة للتسوية' : ''));
+  });
+
+  drawLines();
+  dlg.showModal();
+}
+
+/* ============ DIALOG: NEW TRIP ARRIVAL ============ */
+let tripRows = [];
+function openTripDialog() {
+  tripRows = [{ farmerId: S.farmers[0].id, bags: 50 }];
+  const dlg = $('#dTrip');
+  dlg.innerHTML = `<form id="tripForm">
+    <div class="dlg-hd">
+      <div><h2>وصول رحلة جديدة</h2><p>تُنشئ الرحلة شحنة مستقلة لكل فلاح يتم اختياره.</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="row2">
+        <div class="f"><label for="trDate">تاريخ الوصول</label><input id="trDate" type="date" value="${TODAY_ISO}"></div>
+        <div class="f"><label for="trCarrier">الناقل</label><select id="trCarrier">${S.carriers.map(c => `<option value="${c.id}">${esc(c.name)} (${c.id})</option>`).join('')}</select></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:13.5px">أكياس الفلاحين في الرحلة</b>
+        <button type="button" class="btn soft sm" id="addTripRow">${ico('plus', 14)}إضافة فلاح</button>
+      </div>
+      <div id="tripRowsWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div class="sum-box">
+        <div class="sum-row total"><span>إجمالي الأكياس المستلمة</span><span><span id="trSumBags" class="num">50</span> كيس</span></div>
+        <div class="sum-row"><span>عدد الشحنات التي ستُنشأ</span><span id="trSumShips" class="num">1 شحنة</span></div>
+      </div>
+      <div class="err" id="trErr" role="alert"></div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn pos" id="trSubmit">تأكيد الاستلام وإنشاء الشحنات</button>
+    </div>
+  </form>`;
+
+  function drawRows() {
+    $('#tripRowsWrap').innerHTML = tripRows.map((r, i) => `
+      <div class="line-card" data-tidx="${i}">
+        <div class="line-card-hd">
+          <span>فلاح #${i + 1}</span>
+          ${tripRows.length > 1 ? `<button type="button" class="rm-btn" data-rm-tr="${i}" aria-label="إزالة">${ico('trash', 14)}</button>` : ''}
+        </div>
+        <div class="row2">
+          <div class="f"><label>الفلاح (المصدر)</label><select data-tf="farmerId">${S.farmers.map(f => `<option value="${f.id}" ${f.id === r.farmerId ? 'selected' : ''}>${esc(f.name)} — ${esc(f.origin)}</option>`).join('')}</select></div>
+          <div class="f"><label>عدد الأكياس المستلمة</label><input data-tf="bags" type="number" min="1" step="1" value="${r.bags}" inputmode="numeric"></div>
+        </div>
+      </div>`).join('');
+    calcTrip();
+  }
+  function calcTrip() {
+    const sum = tripRows.reduce((a, r) => a + (+r.bags || 0), 0);
+    $('#trSumBags').textContent = sum;
+    $('#trSumShips').textContent = `${tripRows.length} شحنة`;
+    const bad = tripRows.some(r => !(+r.bags > 0));
+    $('#trErr').textContent = bad ? 'أدخل عدد أكياس أكبر من صفر لكل فلاح.' : '';
+    $('#trSubmit').disabled = bad;
+  }
+  $('#addTripRow').addEventListener('click', () => {
+    tripRows.push({ farmerId: S.farmers[Math.min(tripRows.length, S.farmers.length - 1)].id, bags: 20 });
+    drawRows();
+  });
+  $('#tripRowsWrap').addEventListener('input', e => {
+    const card = e.target.closest('.line-card'); if (!card) return;
+    const f = e.target.dataset.tf; if (!f) return;
+    tripRows[+card.dataset.tidx][f] = e.target.value;
+    calcTrip();
+  });
+  $('#tripRowsWrap').addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm-tr]'); if (!rm) return;
+    tripRows.splice(+rm.dataset.rmTr, 1);
+    drawRows();
+  });
+  $('#tripForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const trId = 'TR-' + (S.counters.tr++);
+    const date = $('#trDate').value || TODAY_ISO;
+    const dCode = date.replace(/-/g, '').slice(2);
+    const carrierId = $('#trCarrier').value;
+    const createdIds = [];
+    tripRows.forEach(r => {
+      let sid = `SH-${dCode}-${carrierId}-${r.farmerId}`;
+      if (S.ships.some(s => s.id === sid)) sid += '-' + (S.ships.length + 1);
+      S.ships.unshift({ id: sid, tripId: trId, date, farmerId: r.farmerId, carrierId, recv: +r.bags, sold: 0 });
+      createdIds.push(sid);
+    });
+    S.trips.unshift({ id: trId, date, carrierId, shipIds: createdIds });
+    addAudit('وصول رحلة', trId, `استلام ${tripRows.reduce((a, r) => a + (+r.bags), 0)} كيس (${createdIds.length} شحنات) مع ${carrierById(carrierId).name}`);
+    saveState();
+    dlg.close();
+    go('shipments', { shipTab: 'ships', shipFilter: 'active' });
+    toast(`تم تسجيل الرحلة ${trId} وإنشاء ${createdIds.length} شحنة`);
+  });
+
+  drawRows();
+  dlg.showModal();
+}
+
+/* ============ DIALOG: COLLECT PAYMENT (WITH ALLOCATION PREVIEW) ============ */
+function openPayDialog(preCustId = '') {
+  const dlg = $('#dPay');
+  const sorted = [...S.customers].sort((a, b) => customerDebt(b.id) - customerDebt(a.id));
+  const selected = preCustId || (sorted[0]?.id ?? '');
+  dlg.innerHTML = `<form id="payForm">
+    <div class="dlg-hd">
+      <div><h2>تسجيل تحصيل من زبون</h2><p>تُخصّص الدفعة تلقائياً لأقدم فواتير غير مدفوعة، والباقي يُحفظ كرصيد مسبق.</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="f"><label for="pyCust">الزبون</label><select id="pyCust">${sorted.map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)} — دين: ${money(customerDebt(c.id))} د.م</option>`).join('')}</select></div>
+      <div class="row2">
+        <div class="f"><label for="pyAmt">المبلغ المقبوض (د.م)</label><input id="pyAmt" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="f"><label for="pyMethod">الطريقة</label><select id="pyMethod"><option>نقدي</option><option>تحويل بنكي</option><option>شيك</option></select></div>
+      </div>
+      <div class="f"><label for="pyNote">ملاحظة (اختياري)</label><input id="pyNote" placeholder="مثال: دفعة على الحساب"></div>
+      <div class="sum-box">
+        <div class="sum-row"><span>الدين الحالي</span><span id="pyCurDebt" class="num">0 د.م</span></div>
+        <div class="sum-row"><span>مخصص لسداد فواتير</span><span id="pyAlloc" class="num">0 د.م</span></div>
+        <div class="sum-row total"><span>رصيد مسبق جديد (إن زاد)</span><span id="pyCredit" class="num" style="color:var(--pos-ink)">0 د.م</span></div>
+      </div>
+      <div class="err" id="pyErr"></div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn pos" id="pySubmit">تأكيد التحصيل</button>
+    </div>
+  </form>`;
+
+  function calc() {
+    const cid = $('#pyCust').value;
+    const debt = customerDebt(cid);
+    const amt = +$('#pyAmt').value || 0;
+    const alloc = Math.min(debt, amt);
+    const cred = Math.max(0, amt - debt);
+    $('#pyCurDebt').textContent = `${money(debt)} د.م`;
+    $('#pyAlloc').textContent = `${money(alloc)} د.م`;
+    $('#pyCredit').textContent = `${money(cred)} د.م`;
+    $('#pyErr').textContent = amt <= 0 ? 'أدخل مبلغاً أكبر من صفر.' : '';
+    $('#pySubmit').disabled = amt <= 0;
+  }
+  const initDebt = customerDebt(selected);
+  $('#pyAmt').value = initDebt > 0 ? initDebt : '';
+  $('#pyCust').addEventListener('change', () => {
+    const d = customerDebt($('#pyCust').value);
+    $('#pyAmt').value = d > 0 ? d : '';
+    calc();
+  });
+  $('#pyAmt').addEventListener('input', calc);
+
+  $('#payForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const cid = $('#pyCust').value;
+    const amt = Math.round(+$('#pyAmt').value || 0);
+    if (amt <= 0) return;
+    let rem = amt;
+    // Allocate to oldest unpaid invoices first
+    const unpaid = S.invoices
+      .filter(inv => inv.customerId === cid && invRem(inv) > 0)
+      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    unpaid.forEach(inv => {
+      if (rem <= 0) return;
+      const take = Math.min(rem, invRem(inv));
+      inv.paid = (inv.paid || 0) + take;
+      rem -= take;
+    });
+    if (rem > 0) {
+      const cust = customerById(cid);
+      cust.credit = (cust.credit || 0) + rem;
+    }
+    const rcId = 'RC-' + (S.counters.rc++);
+    S.receipts.unshift({
+      id: rcId, date: TODAY_ISO, time: nowTime(), customerId: cid,
+      amount: amt, method: $('#pyMethod').value, note: $('#pyNote').value.trim() || (rem > 0 ? 'يشمل رصيداً مسبقاً' : 'سداد على الحساب')
+    });
+    addAudit('تحصيل', rcId, `تحصيل ${money(amt)} د.م من ${customerById(cid).name}` + (rem > 0 ? ` (رصيد مسبق: ${money(rem)} د.م)` : ''));
+    saveState();
+    dlg.close();
+    render();
+    toast(`تم تسجيل التحصيل ${rcId} بمبلغ ${money(amt)} د.م`);
+  });
+
+  calc();
+  dlg.showModal();
+}
+
+/* ============ DIALOG: CARRIER SETTLEMENT (PARTIAL OR FULL) ============ */
+function openSettleDialog(preShipId = '') {
+  const ready = readyShips();
+  const dlg = $('#dSettle');
+  if (!ready.length) return toast('لا توجد شحنات مباعة بالكامل وجاهزة للتسوية', 'info');
+  const sel = preShipId && ready.some(s => s.id === preShipId) ? preShipId : ready[0].id;
+  dlg.innerHTML = `<form id="setForm">
+    <div class="dlg-hd">
+      <div><h2>تسوية الناقل (تسليم نقدي)</h2><p>تظهر هنا الشحنات المباعة بالكامل فقط (مستقلة عن تحصيل الزبائن).</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="f"><label for="stShip">الشحنة الجاهزة للتسوية</label><select id="stShip">${ready.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(carrierById(s.carrierId).name)} · ${esc(farmerById(s.farmerId).name)} (${s.id.slice(-7)})</option>`).join('')}</select></div>
+      <div class="f"><label for="stAmt">مبلغ التسليم الآن (د.م — يمكن التسليم الجزئي)</label><input id="stAmt" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div class="f"><label for="stNote">ملاحظة</label><input id="stNote" value="تسليم مستحقات الشحنة"></div>
+      <div class="sum-box">
+        <div class="sum-row"><span>إجمالي مبيعات الشحنة</span><span id="stGross" class="num">0 د.م</span></div>
+        <div class="sum-row"><span>التسليمات والمطالبات السابقة</span><span id="stPrev" class="num">0 د.م</span></div>
+        <div class="sum-row total"><span>المتبقي بعد هذا التسليم</span><span id="stAfter" class="num">0 د.م</span></div>
+      </div>
+      <div class="err" id="stErr"></div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn pri" id="stSubmit">تأكيد التسليم</button>
+    </div>
+  </form>`;
+
+  function syncShip() {
+    const sid = $('#stShip').value;
+    $('#stAmt').value = Math.round(shipDueRemaining(sid));
+    calc();
+  }
+  function calc() {
+    const sid = $('#stShip').value;
+    const gross = shipGrossSales(sid);
+    const prev = shipHandoffs(sid) + shipClaims(sid);
+    const rem = shipDueRemaining(sid);
+    const amt = +$('#stAmt').value || 0;
+    $('#stGross').textContent = `${money(gross)} د.م`;
+    $('#stPrev').textContent = `${money(prev)} د.م`;
+    $('#stAfter').textContent = `${money(Math.max(0, rem - amt))} د.م`;
+    let err = '';
+    if (amt <= 0) err = 'أدخل مبلغاً أكبر من صفر.';
+    else if (amt > rem) err = `المبلغ أكبر من المستحق المتبقي (${money(rem)} د.م).`;
+    $('#stErr').textContent = err;
+    $('#stSubmit').disabled = !!err;
+  }
+  $('#stShip').addEventListener('change', syncShip);
+  $('#stAmt').addEventListener('input', calc);
+  $('#setForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = shipById($('#stShip').value);
+    const amt = Math.round(+$('#stAmt').value || 0);
+    const stId = 'ST-' + (S.counters.st++);
+    S.settlements.unshift({ id: stId, date: TODAY_ISO, time: nowTime(), shipId: s.id, carrierId: s.carrierId, amount: amt, type: 'handoff', note: $('#stNote').value.trim() });
+    addAudit('تسليم لناقل', stId, `تسليم ${money(amt)} د.م للناقل ${carrierById(s.carrierId).name} عن ${s.id}`);
+    saveState();
+    dlg.close();
+    render();
+    toast(`تم تسجيل التسليم ${stId} بمبلغ ${money(amt)} د.م`);
+  });
+  syncShip();
+  dlg.showModal();
+}
+
+/* ============ DIALOG: NON-CASH CARRIER CLAIM ============ */
+function openClaimDialog() {
+  const dlg = $('#dClaim');
+  dlg.innerHTML = `<form id="claimForm">
+    <div class="dlg-hd">
+      <div><h2>تسجيل مطالبة غير نقدية</h2><p>المطالبة تُخصم من مستحق الناقل ولا تُعدّ نقداً مقبوضاً.</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="notice warn">${ico('alert', 16)}<span>تأكيد مهم: تسجيل المطالبة لا يضيف أي مبلغ إلى النقد المقبوض بالمحل.</span></div>
+      <div class="f"><label for="clShip">الشحنة المرتبطة</label><select id="clShip">${S.ships.map(s => `<option value="${s.id}">${esc(carrierById(s.carrierId).name)} · ${s.id}</option>`).join('')}</select></div>
+      <div class="f"><label for="clAmt">قيمة المطالبة (د.م)</label><input id="clAmt" type="number" min="1" step="1" value="" inputmode="numeric"></div>
+      <div class="f"><label for="clNote">سبب المطالبة</label><textarea id="clNote" placeholder="مثال: فرق وزن أكياس رطبة أو تعديل متفق عليه"></textarea></div>
+      <div class="err" id="clErr"></div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn danger">تسجيل المطالبة غير النقدية</button>
+    </div>
+  </form>`;
+
+  $('#claimForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = shipById($('#clShip').value);
+    const amt = Math.round(+$('#clAmt').value || 0);
+    const note = $('#clNote').value.trim();
+    if (amt <= 0 || !note) { $('#clErr').textContent = 'أدخل قيمة المطالبة وسببها.'; return; }
+    const stId = 'ST-' + (S.counters.st++);
+    S.settlements.unshift({ id: stId, date: TODAY_ISO, time: nowTime(), shipId: s.id, carrierId: s.carrierId, amount: amt, type: 'claim', note });
+    addAudit('مطالبة غير نقدية', stId, `تسجيل مطالبة ${money(amt)} د.م على ${carrierById(s.carrierId).name}: ${note}`);
+    saveState();
+    dlg.close();
+    render();
+    toast(`تم تسجيل المطالبة ${stId} (غير نقدية)`, 'info');
+  });
+  dlg.showModal();
+}
+
+/* ============ DIALOG: DETAILS (SHIPMENT / INVOICE / CUSTOMER / ALERTS) ============ */
+function openShipDetail(sid) {
+  const s = shipById(sid); if (!s) return;
+  const f = farmerById(s.farmerId), c = carrierById(s.carrierId);
+  const st = shipStatus(s);
+  const lines = shipLinesLedger(sid);
+  const gross = shipGrossSales(sid), handoff = shipHandoffs(sid), claims = shipClaims(sid), due = shipDueRemaining(sid);
+  const dlg = $('#dDetail');
+  dlg.innerHTML = `
+    <div class="dlg-hd">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="ico jute">${ico('sacks', 22)}</span>
+        <div><h2>${esc(f.name)} · ${esc(f.origin)}</h2><span class="code">${s.id}</span></div>
+      </div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        ${shipStatusPill(st)}
+        <span class="pill neutral">الرحلة: ${s.tripId}</span>
+        <span class="pill neutral">الناقل: ${esc(c.name)}</span>
+        <span class="pill neutral">${s.date}</span>
+      </div>
+      <div class="kv-grid">
+        <div class="kv"><span>المستلم</span><b class="num">${s.recv} كيس</b></div>
+        <div class="kv"><span>المباع</span><b class="num">${s.sold} كيس</b></div>
+        <div class="kv"><span>المتبقي</span><b class="num pos">${shipRemBags(s)} كيس</b></div>
+        <div class="kv"><span>إجمالي المبيعات</span><b class="num">${money(gross)} د.م</b></div>
+        <div class="kv"><span>التسليمات</span><b class="num">${money(handoff)} د.م</b></div>
+        <div class="kv"><span>المطالبات (غير نقدي)</span><b class="num warn">${money(claims)} د.م</b></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:8px">سجل مبيعات هذه الشحنة فقط (${lines.length})</h3>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>الفاتورة</th><th>الزبون</th><th>الأكياس والوزن</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody>${lines.length ? lines.map(l => `
+            <tr>
+              <td><span class="code">${l.invId}</span></td>
+              <td><b>${esc(l.customer)}</b><span style="display:block;font-size:11.5px;color:var(--ink-3)">${l.date}</span></td>
+              <td><span class="num">${l.bags}</span> كيس · <span class="num">${l.kg}</span> كغ × <span class="num">${l.price}</span></td>
+              <td class="amt"><span class="num">${money(l.total)}</span> <span class="cur">د.م</span></td>
+              <td>${invStatusPill(l.status)}</td>
+            </tr>`).join('') : `<tr><td colspan="5" class="empty">لم يُبع من هذه الشحنة بعد</td></tr>`}</tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إغلاق</button>
+      ${st === 'active' ? `<button type="button" class="btn pos" data-sell-ship="${s.id}" data-close-first>بيع من هذه الشحنة</button>` : ''}
+      ${st === 'ready' ? `<button type="button" class="btn pri" data-settle-ship="${s.id}" data-close-first>تسوية (${money(due)} د.م)</button>` : ''}
+    </div>`;
+  dlg.showModal();
+}
+
+function openInvoiceDetail(invId) {
+  const inv = S.invoices.find(i => i.id === invId); if (!inv) return;
+  const cust = customerById(inv.customerId);
+  const tot = invTotal(inv), rem = invRem(inv);
+  const dlg = $('#dDetail');
+  dlg.innerHTML = `
+    <div class="dlg-hd">
+      <div><h2>تفاصيل الفاتورة <span class="code" style="font-size:14px">${inv.id}</span></h2><p>${esc(cust.name)} · ${inv.date} · ${inv.time}</p></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="kv-grid">
+        <div class="kv"><span>الإجمالي</span><b class="num">${money(tot)} د.م</b></div>
+        <div class="kv"><span>المدفوع فعلياً</span><b class="num pos">${money(inv.paid || 0)} د.م</b></div>
+        <div class="kv"><span>المتبقي دين</span><b class="num ${rem > 0 ? 'warn' : ''}">${money(rem)} د.م</b></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:8px">أسطر الفاتورة (${inv.lines.length})</h3>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>الشحنة</th><th>الفلاح</th><th>الأكياس</th><th>الوزن × السعر</th><th>المجموع</th></tr></thead>
+          <tbody>${inv.lines.map(l => {
+            const s = shipById(l.shipId);
+            const f = s ? farmerById(s.farmerId).name : '—';
+            return `<tr>
+              <td><span class="code">${l.shipId}</span></td>
+              <td>${esc(f)}</td>
+              <td class="num">${l.bags} كيس</td>
+              <td class="num">${l.kg} كغ × ${l.price}</td>
+              <td class="amt"><span class="num">${money(l.kg * l.price)}</span> <span class="cur">د.م</span></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إغلاق</button>
+      ${rem > 0 ? `<button type="button" class="btn pos" data-collect-cust="${inv.customerId}" data-close-first>تسجيل تحصيل</button>` : ''}
+    </div>`;
+  dlg.showModal();
+}
+
+function openCustomerDetail(cid) {
+  const c = customerById(cid); if (!c) return;
+  const invs = S.invoices.filter(i => i.customerId === cid);
+  const rcs = S.receipts.filter(r => r.customerId === cid);
+  const debt = customerDebt(cid);
+  const dlg = $('#dDetail');
+  dlg.innerHTML = `
+    <div class="dlg-hd">
+      <div><h2>${esc(c.name)}</h2><span class="code">${c.id} · ${esc(c.phone || '')}</span></div>
+      <button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button>
+    </div>
+    <div class="dlg-body">
+      <div class="kv-grid">
+        <div class="kv"><span>إجمالي المشتريات</span><b class="num">${money(customerGross(cid))} د.م</b></div>
+        <div class="kv"><span>المدفوع فعلياً</span><b class="num pos">${money(customerPaid(cid))} د.م</b></div>
+        <div class="kv"><span>الدين المتبقي</span><b class="num ${debt > 0 ? 'warn' : ''}">${money(debt)} د.م</b></div>
+        <div class="kv"><span>رصيد مسبق</span><b class="num pos">${money(c.credit || 0)} د.م</b></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:8px">الفواتير (${invs.length})</h3>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>المرجع</th><th>التاريخ</th><th>الكمية</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody>${invs.length ? invs.map(invoiceRow).join('') : `<tr><td colspan="5" class="empty">لا توجد فواتير</td></tr>`}</tbody>
+        </table></div>
+      </div>
+      ${rcs.length ? `<div>
+        <h3 style="font-size:14px;margin-bottom:8px">التحصيلات المسجلة (${rcs.length})</h3>
+        ${rcs.map(r => `<div class="list-row"><span class="ico pos">${ico('arrowIn', 15)}</span><div class="grow"><b>${r.id} · ${esc(r.method)}</b><span class="s">${r.date} · ${esc(r.note || '')}</span></div><b class="num" style="color:var(--pos-ink)">+${money(r.amount)} د.م</b></div>`).join('')}
+      </div>` : ''}
+    </div>
+    <div class="dlg-ft">
+      <button type="button" class="btn ghost" data-close>إغلاق</button>
+      <button type="button" class="btn pos" data-collect-cust="${c.id}" data-close-first>تسجيل تحصيل</button>
+    </div>`;
+  dlg.showModal();
+}
+
+function openAlertsDialog() {
+  const ready = readyShips();
+  const dlg = $('#dAlerts');
+  dlg.innerHTML = `
+    <div class="dlg-hd"><div><h2>التنبيهات</h2><p>شحنات بيعت بالكامل وتنتظر تسوية الناقل</p></div><button type="button" class="ib" data-close aria-label="إغلاق">${ico('x', 18)}</button></div>
+    <div class="dlg-body">
+      ${ready.length ? ready.map(s => `<div class="alert-item">
+        <span class="ico pos">${ico('checkCircle', 18)}</span>
+        <div style="flex:1"><b>${esc(carrierById(s.carrierId).name)} · ${esc(farmerById(s.farmerId).name)}</b><p><span class="code">${s.id}</span> · المستحق المتبقي: <b class="num">${money(shipDueRemaining(s.id))} د.م</b></p><button class="btn pri sm" type="button" data-settle-ship="${s.id}" data-close-first>تسوية الآن</button></div>
+      </div>`).join('') : `<div class="empty">لا توجد تنبيهات معلقة حالياً.</div>`}
+    </div>`;
+  dlg.showModal();
+}
+
+/* ============ THEME ============ */
+function applyTheme(t) {
+  S.settings.theme = t;
+  document.documentElement.dataset.theme = t;
+  const ti = $('#themeIcon');
+  if (ti) {
+    ti.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t === 'dark' ? 'sun' : 'moon']}</svg>`;
+  }
+  saveState();
+}
+
+/* ============ GLOBAL EVENTS ============ */
+document.addEventListener('click', e => {
+  const close = e.target.closest('[data-close]');
+  if (close) { close.closest('dialog')?.close(); return; }
+
+  const el = e.target.closest('[data-open],[data-go],[data-sf],[data-vf],[data-ship-tab],[data-sales-tab],[data-fin-tab],[data-more-sub],[data-sell-ship],[data-settle-ship],[data-collect-cust],[data-ship-detail],[data-inv-detail],[data-cust-detail]');
+  if (!el) return;
+  if (el.hasAttribute('data-close-first')) el.closest('dialog')?.close();
+
+  if (el.dataset.go) { go(el.dataset.go); return; }
+  if (el.dataset.shipTab) { state.shipTab = el.dataset.shipTab; render(); return; }
+  if (el.dataset.salesTab) { state.salesTab = el.dataset.salesTab; render(); return; }
+  if (el.dataset.finTab) { state.finTab = el.dataset.finTab; render(); return; }
+  if (el.dataset.sf) { state.shipFilter = el.dataset.sf; render(); return; }
+  if (el.dataset.vf) { state.salesFilter = el.dataset.vf; render(); return; }
+  if (el.hasAttribute('data-more-sub')) { state.moreSub = el.dataset.moreSub || null; render(); return; }
+
+  if (el.dataset.sellShip) { openSaleDialog(el.dataset.sellShip); return; }
+  if (el.dataset.settleShip) { openSettleDialog(el.dataset.settleShip); return; }
+  if (el.dataset.collectCust) { e.stopPropagation(); openPayDialog(el.dataset.collectCust); return; }
+  if (el.dataset.shipDetail) { openShipDetail(el.dataset.shipDetail); return; }
+  if (el.dataset.invDetail) { openInvoiceDetail(el.dataset.invDetail); return; }
+  if (el.dataset.custDetail) { openCustomerDetail(el.dataset.custDetail); return; }
+
+  const op = el.dataset.open;
+  if (op === 'sale') openSaleDialog();
+  if (op === 'trip') openTripDialog();
+  if (op === 'pay') openPayDialog();
+  if (op === 'settle') openSettleDialog();
+  if (op === 'claim') openClaimDialog();
+});
+
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});
+
+$('#gsearch').addEventListener('input', e => {
+  state.query = e.target.value.trim();
+  if (state.query && state.view !== 'shipments' && state.view !== 'sales') {
+    state.view = /^(IV|CU|RC)/i.test(state.query) ? 'sales' : 'shipments';
+    history.replaceState(null, '', '#' + state.view);
+  }
+  render();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    $('#gsearch').focus();
+  }
+});
+
+$('#themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+$('#alertsBtn').addEventListener('click', openAlertsDialog);
+window.addEventListener('hashchange', () => {
+  const v = location.hash.slice(1);
+  if (RENDERERS[v] && v !== state.view) { state.view = v; state.moreSub = null; render(); }
+});
+
+/* ============ BOOT ============ */
+hydrateStaticIcons();
+const initialTheme = S.settings.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+applyTheme(initialTheme);
+const hashView = location.hash.slice(1);
+if (RENDERERS[hashView]) state.view = hashView;
+render();
+})();
+</script>
+</body>
+</html>

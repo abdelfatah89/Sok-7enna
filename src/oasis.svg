@@ -1,0 +1,82 @@
+<svg class="oasis" viewBox="0 0 480 166" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#c0e9eb"/><stop offset=".53" stop-color="#fff3c9"/><stop offset="1" stop-color="#d3e9b1"/>
+    </linearGradient>
+    <linearGradient id="mist">
+      <stop offset=".39" stop-color="#e1f5ef" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#e1f5ef" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#e1f5ef"/>
+    </linearGradient>
+    <linearGradient id="weave" x2=".92" y2=".25">
+      <stop stop-color="#966038"/><stop offset=".18" stop-color="#b98046"/>
+      <stop offset=".52" stop-color="#dfa965"/><stop offset=".84" stop-color="#f6cc86"/><stop offset="1" stop-color="#cc8b43"/>
+    </linearGradient>
+    <pattern id="threads" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+      <path d="M0 0h4M0 2h4M0 0v4M2 0v4" stroke="#743816" stroke-width=".5" opacity=".5"/>
+      <path d="M.5 1h1m1 2h1" stroke="#fff2ae" stroke-width=".7"/>
+    </pattern>
+    <g id="palm">
+      <path d="M-5 95Q-2 41-9 0L-6-1Q3 46 3 95" fill="#654e36"/>
+      <path d="M0 94Q-1 45-7 3" fill="none" stroke="#df9356" stroke-dasharray="3 2" stroke-width="2"/>
+      <path d="M-7 2q-22-31-44-6l9-3-2 4 8-5-1 4 9-5-1 4 6-2-1 2zm2-2q3-28 35-21l-8 2 4 2-9 1 2 3-10 1 3 3-8 1 1 2z" fill="#3a775f"/>
+      <path d="M-7 0Q-45-7-48 25l6-8v5l4-8 1 4 5-9 1 4 6-8 1 4 7-7 1 3zM-6 0Q28-21 41 7l-11-6 3 6-9-7v4l-8-5v3l-7-4 2 4zM-8 0Q-5-30-33-32l7 5-5-1 9 6-5-1 9 7h-4l9 7-3 1z" fill="#19594e"/>
+      <path d="M-8 0Q15-1 18 29l-6-9v6L8 15l-2 4-3-11-2 5-4-9v5zM-8 0Q-34 4-26 32l3-9 1 5 2-11 3 6V12l3 3 1-8z" fill="#10493f"/>
+    </g>
+    <g id="kasbah">
+      <path d="M0 38V11h7V5h8v7h19V4h14v35Z" fill="#cb7651"/>
+      <path d="M0 37V13l8-2v27m10-23 14-3v25H18zM38 5l9-2 1 34H38z" fill="#f3ac6b"/>
+      <path fill="#b35e43" d="M31 5V0h3v2h2V0h3v2h2V0h3v2h2V0h3v5zM40 13h2v4h-2zm4 0h2v4h-2zM3 19h2v3H3zm17 1h2v3h-2zm6 0h2v3h-2z"/>
+    </g>
+    <path id="bagshape" d="M-12-60Q-12-66-18-76q1-5 9-1 6-6 12-1 7-4 14-1l-6 19c18 18 25 35 19 54l1 4q-4 4-10 2-23 5-46 0l-8 1 3-6q-8-22 18-55Z"/>
+    <g id="sack">
+      <use href="#bagshape" fill="url(#weave)" stroke="#875733" stroke-width="1"/>
+      <use href="#bagshape" fill="url(#threads)"/>
+      <path d="M-13-58Q-32-27-21-9l-2-9Q-17-5 4-3q-18 1-26-1l-8 2 3-5q-9-24 14-51M-7-60l-2-15 5 15m5 0 4-16-1 15m10 10 8 25-4-21Z" fill="#7d4629" opacity=".48"/>
+      <path d="M-11-60q-17 34-9 48M10-62q24 34 14 54M5-56l5 20M-1-62l-1-14" fill="none" stroke="#ffdc90" stroke-width="2" opacity=".7"/>
+      <path d="M-13-62q12 3 25 0m-25 3q12 3 25 0m-2-1q16-8 7 2l-7-1q13 8 9 16m-9-16q-1 12 6 11" fill="none" stroke="#633c29" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M-12-61q8 2 23 0" fill="none" stroke="#ffe098" stroke-width=".9"/>
+      <path d="M1-14Q-8-28 13-36 15-20 1-14m-2-6q-10-2-10-13 11 3 10 13" fill="#315d43"/>
+      <path d="M-1-10Q1-21 9-29" fill="none" stroke="#315d43" stroke-width="1.4"/>
+    </g>
+    <g id="henna">
+      <path d="M0 0Q37-20 66-65" fill="none" stroke="currentColor" stroke-width="2.8"/>
+      <path d="M12-9Q8-23 31-39 33-20 12-9M18-12Q41-21 53-14 34-1 18-12M35-28Q24-42 47-61q3 15-12 33m2-2q12-13 35-10-16 15-35 10m16-19q-4-20 22-31-2 19-22 31m4-4q12-15 27-13-7 13-27 13" fill="currentColor"/>
+      <path d="M13-10l11-18m-4 16 25-2m-9-16 7-20m-4 19 24-7m-8-13 14-20" fill="none" stroke="#fff4b8" opacity=".35"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v166H0z"/>
+  <circle cx="165" cy="51" r="28" fill="#fff9cd"/>
+  <path fill="#fff" opacity=".7" d="M0 31q22-8 28-3 23-15 34-2 21-2 26 5zm186-8q9-5 18-4 9-11 21 0 13-3 18 4z"/>
+  <path fill="#e5ac83" d="M0 53 38 31l6 5 13-3 18 8 9-3 31 16 14 2 15 7 46-20 8 2 11-6 60 27v42H0Z"/>
+  <path fill="#b27d6a" d="m0 53 38-22-9 13 14-5 9 8 5-14 7 21 27-8 24 8 14 2 15 7 39-12 7-8 6 14 13-18-4 10 52 32H0Z"/>
+  <path fill="#558780" d="M0 47q48 4 96 33l35 3 42-14 37-6 42-15 112 25v53H0Z"/>
+  <path fill="#e6ba71" d="M0 90q133-11 233-3l103-7v86H0Z"/>
+  <use href="#kasbah" transform="translate(175 55) scale(.87)"/>
+  <use href="#kasbah" transform="translate(208 70) scale(.6)"/>
+  <use href="#palm" transform="translate(175 65) scale(.33)"/>
+  <use href="#palm" transform="translate(230 57) scale(.38)"/>
+  <use href="#palm" transform="translate(245 72) scale(.26)"/>
+  <path d="M0 96Q149 109 199 92Q240 77 348 100V166H0Z" fill="#83ac68"/>
+  <path d="M0 113Q132 116 208 96L300 86Q180 114 93 119L44 142Z" fill="#f7d682"/>
+  <path d="M0 120Q178 124 330 84L490 104V166H0Z" fill="#398767"/>
+  <path d="M130 144q33-20 179-47-97 27-117 49m23 4q18-20 103-42-49 23-61 44" fill="#a6c56b"/>
+  <use href="#palm" transform="translate(24 45) scale(.94)"/>
+  <use href="#palm" transform="translate(61 74) scale(.52)"/>
+  <path d="M84 21q5-2 8 3 1-6 7-6m10 14q4-3 7 1 0-4 5-5m-51 8q3-1 5 2 1-3 5-4" fill="none" stroke="#3f6970" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M0 109Q118 102 203 145T370 159l80 10H0Z" fill="#205d50"/>
+  <path d="M0 135q61-25 118-14t130 45H0" fill="#a2ba62"/>
+  <path fill="url(#mist)" d="M0 0h482v168H0z"/>
+  <use href="#henna" transform="translate(47 150) scale(-.9 1.1)" color="#214f43"/>
+  <use href="#henna" transform="translate(152 150) scale(1.1 .8)" color="#346b44"/>
+  <ellipse cx="116" cy="146" rx="101" ry="10" fill="#233f33" opacity=".5"/>
+  <use href="#sack" transform="translate(71 141) rotate(-7) scale(1.08)"/>
+  <use href="#sack" transform="translate(144 143) rotate(6) scale(1.15)"/>
+  <use href="#sack" transform="translate(108 154) rotate(-2) scale(1.31)"/>
+  <path d="M0 138q59 6 79 28H0m77 0q85-30 153 0" fill="#1b5446"/>
+  <use href="#henna" transform="translate(-13 172) rotate(8) scale(.94 .8)" color="#498b4f"/>
+  <use href="#henna" transform="translate(-8 185) rotate(29) scale(.95)" color="#154539"/>
+  <use href="#henna" transform="translate(119 178) rotate(14) scale(1.25 .89)" color="#236749"/>
+  <use href="#henna" transform="translate(156 196) rotate(21) scale(1.18 .98)" color="#579550"/>
+  <use href="#henna" transform="translate(204 190) rotate(24) scale(.85 .9)" color="#448560"/>
+</svg>

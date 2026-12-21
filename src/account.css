@@ -1,0 +1,605 @@
+/* Hosted entry and invitation */
+.account-page,
+.loading-state {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 58px);
+  background: linear-gradient(
+    125deg,
+    var(--brand-soft),
+    var(--bg) 55%,
+    color-mix(in srgb, var(--pos-soft) 58%, var(--bg))
+  );
+}
+.account-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  width: min(100%, 1020px);
+  min-height: 554px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 26px 76px -27px #123a6038,
+    0 4px 16px #132a4f08;
+}
+.account-content {
+  align-self: center;
+  padding: clamp(34px, 5vw, 70px);
+  min-width: 0;
+}
+.account-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+  align-self: stretch;
+}
+.account-content .wordmark,
+.loading-state .wordmark,
+.setup-intro .wordmark {
+  color: var(--ink);
+  --leaf: var(--pos-ink);
+  --sprout: #63bd83;
+  font-size: 34px;
+}
+.account-content h1 {
+  margin-top: 36px;
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.account-caption {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin-top: 7px;
+}
+.account-form {
+  margin-top: 30px;
+  display: grid;
+  gap: 20px;
+}
+.account-form .f label {
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+.account-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--ink-3);
+}
+.account-input input {
+  padding-right: 46px;
+  text-align: right;
+  border-color: color-mix(in srgb, var(--ink-3) 30%, var(--surface));
+  background: var(--surface);
+  min-height: 52px;
+  color: var(--ink);
+}
+.account-input > .mi {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+}
+.account-input:focus-within > .mi {
+  color: var(--brand-2);
+}
+.account-input input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+  font-size: 14px;
+}
+.account-input button {
+  background: none;
+  position: absolute;
+  left: 4px;
+  padding: 0;
+  border: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+}
+.account-input button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.account-input input[name="password"] {
+  padding-left: 48px;
+}
+.account-form .btn {
+  min-height: 52px;
+  font-size: 16px;
+  margin-top: 6px;
+  text-decoration: none;
+}
+.account-form .help {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.notice.neg {
+  background: var(--neg-soft);
+  color: var(--neg);
+  border-color: var(--neg-line);
+}
+.loading-state {
+  align-content: center;
+  gap: 16px;
+  color: var(--ink-2);
+}
+@media (max-width: 800px) {
+  .account-page {
+    padding: 20px;
+  }
+  .account-panel {
+    width: min(100%, 460px);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    border-radius: 22px;
+  }
+  .account-art {
+    grid-row: 1;
+    height: clamp(128px, 23svh, 208px);
+    object-position: 50% 20%;
+  }
+  .account-content {
+    padding: 24px 26px 30px;
+  }
+  .account-content .wordmark {
+    font-size: 26px;
+  }
+  .account-content .wordmark svg {
+    width: 32px;
+    height: 32px;
+  }
+  .account-content h1 {
+    margin-top: 18px;
+  }
+  .account-caption {
+    font-size: 14px;
+  }
+  .account-form {
+    gap: 16px;
+    margin-top: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .account-page {
+    padding: 12px;
+  }
+  .account-content {
+    padding: 20px;
+  }
+}
+@media (max-height: 560px) and (max-width: 800px) {
+  .account-art {
+    display: none;
+  }
+}
+
+/* Shop context stays on one line, even when the shop has a long name. */
+.shop-strip {
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.shop-tools {
+  min-height: 50px;
+  flex-wrap: nowrap;
+  justify-content: start;
+  gap: 12px;
+  padding-block: 3px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.shop-tool,
+.shop-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  padding: 0 11px;
+  min-width: 0;
+}
+.shop-tool {
+  flex: none;
+}
+.shop-tool:hover,
+.shop-select:hover {
+  background: var(--surface-2);
+  color: var(--brand-2);
+}
+.shop-select {
+  position: relative;
+  max-width: min(50%, 440px);
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.shop-select select {
+  cursor: pointer;
+  max-width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  appearance: none;
+  background: none;
+  text-overflow: ellipsis;
+  padding-inline: 29px 26px;
+}
+.shop-select option {
+  background: var(--surface);
+}
+.shop-select .mi {
+  position: absolute;
+  pointer-events: none;
+  color: var(--brand-2);
+}
+.shop-select .mi:last-child {
+  left: 4px;
+  color: var(--ink-3);
+}
+.exit-shop {
+  margin-inline-start: auto;
+}
+.exit-shop:hover {
+  background: var(--neg-soft);
+  color: var(--neg);
+}
+@media (max-width: 620px) {
+  .shop-tools {
+    gap: 2px;
+    padding: 0;
+    min-height: 46px;
+  }
+  .shop-tool {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .shop-select {
+    max-width: calc(100% - 92px);
+    margin-inline-end: auto;
+  }
+  .shop-select ~ .shop-tool span:not(.mi) {
+    display: none;
+  }
+  .shop-select ~ .exit-shop {
+    margin: 0;
+  }
+  .exit-shop:only-child {
+    width: auto;
+    padding-inline: 10px;
+  }
+}
+
+/* Full-page arrival shares controls with the offline dialog. */
+.arrival-page {
+  max-width: 880px;
+  margin-inline: auto;
+}
+.arrival-page #tripForm {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  --gutter: 24px;
+}
+.arrival-hint {
+  padding: 18px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.arrival-hint .mi {
+  color: var(--brand-2);
+}
+.arrival-page .dlg-body {
+  padding: var(--gutter);
+  gap: 20px;
+}
+.arrival-page .dlg-ft {
+  padding: 16px var(--gutter);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--surface);
+}
+.arrival-page .line-card {
+  gap: 16px;
+  padding: 18px;
+}
+.arrival-page .sum-box {
+  background: var(--pos-soft);
+  border-color: var(--pos-line);
+}
+.arrival-page .sum-row.total {
+  color: var(--pos-ink);
+}
+.empty-picker button {
+  width: 100%;
+  min-height: 48px;
+}
+@media (max-width: 900px) {
+  .arrival-page .dlg-ft {
+    position: static;
+  }
+  .arrival-page #tripForm {
+    --gutter: 15px;
+  }
+  .arrival-page .dlg-body {
+    gap: 14px;
+  }
+  .arrival-page .line-card {
+    gap: 10px;
+    padding: 12px;
+  }
+  .arrival-hint {
+    font-size: 14px;
+    padding-block: 14px;
+  }
+  .arrival-page input,
+  .arrival-page select {
+    scroll-margin-bottom: 180px;
+  }
+}
+/* Shop setup and owner tools */
+.account-content {
+  position: relative;
+}
+.account-panel:has(.shop-setup) .account-content {
+  padding-block: 30px;
+}
+.account-panel:has(.shop-setup) h1 {
+  margin-top: 18px;
+}
+.account-page:has(.shop-setup) {
+  min-height: calc(100svh - 50px);
+  padding-block: 24px;
+}
+.shop-setup {
+  margin-top: 22px;
+}
+.setup-close {
+  position: absolute;
+  top: 30px;
+  left: clamp(34px, 5vw, 70px);
+}
+.shop-setup form {
+  display: grid;
+  gap: 12px;
+}
+.shop-setup .btn {
+  min-height: 46px;
+  font-size: 15px;
+}
+.shop-setup .help {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.setup-divider {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-block: 14px;
+  color: var(--ink-3);
+}
+.setup-divider:before,
+.setup-divider:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.check-requests {
+  display: flex;
+  margin: 10px auto 0;
+  min-height: 42px;
+  gap: 8px;
+}
+.request-status {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.request-status li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 7px;
+  overflow-wrap: anywhere;
+}
+.request-status .pill {
+  flex: none;
+}
+.shop-setup .notice {
+  margin-top: 12px;
+}
+.access-actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 202px), 1fr));
+}
+.access-actions .btn {
+  padding: 6px;
+  white-space: normal;
+  min-height: 48px;
+}
+.access-heading {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.access-heading h3 {
+  font-size: 16px;
+}
+.access-heading button {
+  min-height: 42px;
+}
+.access-code {
+  background: var(--brand-soft);
+  padding: 14px;
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.access-code textarea {
+  resize: none;
+  display: block;
+  font: 600 15px/1.6 var(--mono);
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  word-break: break-all;
+}
+.access-empty {
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.request-line b {
+  overflow-wrap: anywhere;
+  margin-inline-end: auto;
+  font-size: 14px;
+}
+.request-line .btn,
+.access-code .btn {
+  min-height: 42px;
+}
+@media (max-width: 800px) {
+  .account-page:has(.shop-setup) .account-art {
+    display: none;
+  }
+  .setup-close {
+    left: 22px;
+    top: 24px;
+  }
+}
+
+/* First visit, before any shipments have been entered. */
+.first-arrival.card {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+.first-arrival > div {
+  flex: 1;
+  align-self: center;
+  padding: clamp(22px, 4vw, 54px);
+}
+.first-arrival h2 {
+  font-weight: 700;
+  font-size: 24px;
+}
+.first-arrival p {
+  margin: 10px 0 24px;
+  color: var(--ink-2);
+  line-height: 1.9;
+  font-size: 16px;
+  max-width: 29em;
+}
+.first-arrival button {
+  min-height: 48px;
+  padding-inline: 26px;
+}
+.first-arrival img {
+  width: 46%;
+  object-fit: cover;
+  object-position: left;
+  background: #e1f5ef;
+}
+@media (max-width: 800px) {
+  .first-arrival.card {
+    flex-direction: column-reverse;
+  }
+  .first-arrival img {
+    width: 100%;
+    height: clamp(145px, 43vw, 210px);
+  }
+  .first-arrival h2 {
+    font-size: 21px;
+  }
+  .first-arrival button {
+    width: 100%;
+  }
+  .day-head > .btn {
+    margin-top: 12px;
+  }
+}
+
+/* Keep retry controls within the active native dialog or the arrival footer. */
+body:has(.dlg-ft .save-feedback) .save-banner,
+body:has(#dPerson[open]) #tripForm .save-feedback {
+  display: none;
+}
+.save-feedback,
+.shop-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.save-feedback > span:not(.mi) {
+  flex: 1 1 155px;
+}
+.save-banner:has(.save-feedback),
+.shop-error {
+  margin-block: 12px;
+}
+.load-error {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-block: 48px;
+}
+.dlg-ft .save-feedback {
+  flex: 0 0 100%;
+}
+.shop-strip ~ .loading-state {
+  min-height: calc(100svh - 50px);
+}
+@media (max-width: 800px) {
+  .first-day {
+    display: flex;
+  }
+  .first-day > div:first-child {
+    display: block;
+  }
+  .first-day > .btn {
+    margin: 0;
+  }
+  .first-arrival img {
+    object-position: 10% center;
+  }
+}
+@media (max-width: 700px) {
+  .arrival-page .dlg-body {
+    gap: 12px;
+  }
+  .arrival-page .dlg-ft {
+    padding-block: 12px;
+  }
+  .arrival-page .line-card .row2 {
+    gap: 10px;
+  }
+  .arrival-page .add-entry:disabled {
+    display: none;
+  }
+  .arrival-page .sum-box {
+    padding-block: 11px;
+  }
+}

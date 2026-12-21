@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./**/*.tsx";
+@import "./styles.css" layer(components);
+@import "./dashboard.css" layer(components);
+@import "./polish.css" layer(components);
+@import "./account.css" layer(components);
+@theme {
+  --color-ocean: #142f53;
+  --color-action: #245fd8;
+  --color-henna: #087859;
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+}
